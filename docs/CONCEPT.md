@@ -338,9 +338,10 @@ Runtime state that is not configuration (active profile and mode per model) live
   inactive until the key is bound again in the GUI) *(fixed after 1.2.0; before, saving from the
   GUI dropped them)*.
 
-### 5.4 Import from linux-g13-driver
+### 5.4 Import from linux-g13-driver *(dropped 2026-11-22)*
 
-The GUI offers a one-time import of `~/.config/g13/bindings-0..3.properties` and
+Not planned any more: profiles are set up anew in the GUI, or taken over as files (export and
+import since 1.9.0). The original idea: the GUI offers a one-time import of `~/.config/g13/bindings-0..3.properties` and
 `macro-*.properties` into G13 profiles (L1–L4 profile → one profile each, bindings → mode M1).
 The old file keys `G0`…`G39` are bit positions and are translated with the table from the
 linux-g13-driver README.
@@ -705,7 +706,7 @@ on the device).
 
 Done: 1–5 and 8 (releases 1.0.0–1.1.1). Postponed: 6. Milestone 7: model files for
 G510, G15, G11 and G15 v2 are done in 1.2.0 (untested, see 13.0–13.0c); the import from linux-g13-driver is
-open.
+dropped (see 5.4).
 
 ### 13.0 G510 *(2026-10-22)*
 
