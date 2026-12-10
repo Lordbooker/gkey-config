@@ -10,3 +10,9 @@ updates:
     target-branch: dev
     schedule:
       interval: monthly
+    # All steps of github/codeql-action must have the same version: one pull
+    # request for init and analyze (separate ones each failed CodeQL).
+    groups:
+      codeql-action:
+        patterns:
+          - github/codeql-action*
