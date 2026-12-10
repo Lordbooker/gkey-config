@@ -45,6 +45,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # In the container the checkout belongs to another user than the steps
+      # (root): without this, git refuses the repository ("dubious ownership")
+      # and CodeQL cannot read the commit from it.
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: c-cpp
