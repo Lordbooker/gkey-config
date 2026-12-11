@@ -647,26 +647,6 @@
         <translation>systemctl --user %1 gkeyd non riuscito: %2</translation>
     </message>
     <message>
-        <source>Allow LED control...</source>
-        <translation>Consenti il controllo dei LED…</translation>
-    </message>
-    <message>
-        <source>&amp;Settings</source>
-        <translation>&amp;Impostazioni</translation>
-    </message>
-    <message>
-        <source>Start the daemon at login</source>
-        <translation>Avvia il demone all’accesso</translation>
-    </message>
-    <message>
-        <source>Show the tray icon at login</source>
-        <translation>Mostra l’icona di notifica all’accesso</translation>
-    </message>
-    <message>
-        <source>Tray icon at login</source>
-        <translation>Icona di notifica all’accesso</translation>
-    </message>
-    <message>
         <source>LED control (backlight colour, M1-M3 lights) needs membership in the group &quot;gkey&quot;. The button adds your user; the system asks for the administrator password.</source>
         <translation>Il controllo dei LED (colore della retroilluminazione, spie M1-M3) richiede l’appartenenza al gruppo «gkey». Il pulsante aggiunge il tuo utente; il sistema chiede la password di amministratore.</translation>
     </message>
@@ -677,42 +657,6 @@
     <message>
         <source>The daemon may not change the LEDs although your user is in the group &quot;gkey&quot;. Replug the device; if that does not help, log out completely and back in.</source>
         <translation>Il demone non può modificare i LED anche se il tuo utente è nel gruppo «gkey». Ricollega il dispositivo; se non basta, esci completamente e rientra.</translation>
-    </message>
-    <message>
-        <source>LED control</source>
-        <translation>Controllo dei LED</translation>
-    </message>
-    <message>
-        <source>Your user was added to the group &quot;gkey&quot;. Log out completely and back in (or restart the computer) so that the change takes effect.</source>
-        <translation>Il tuo utente è stato aggiunto al gruppo «gkey». Esci completamente e rientra (o riavvia il computer) perché la modifica abbia effetto.</translation>
-    </message>
-    <message>
-        <source>The systemd user unit gkeyd.service is not installed.</source>
-        <translation>L’unità utente systemd gkeyd.service non è installata.</translation>
-    </message>
-    <message>
-        <source>Set up gkey-config</source>
-        <translation>Configura gkey-config</translation>
-    </message>
-    <message>
-        <source>Recommended for everyday use (can be changed later in the Settings menu):</source>
-        <translation>Consigliato per l’uso quotidiano (modificabile in seguito dal menu «Impostazioni»):</translation>
-    </message>
-    <message>
-        <source>Start the daemon gkeyd at every login</source>
-        <translation>Avvia il demone gkeyd a ogni accesso</translation>
-    </message>
-    <message>
-        <source>Allow LED control (group &quot;gkey&quot;; asks for the administrator password)</source>
-        <translation>Consenti il controllo dei LED (gruppo «gkey»; chiede la password di amministratore)</translation>
-    </message>
-    <message>
-        <source>Set up</source>
-        <translation>Configura</translation>
-    </message>
-    <message>
-        <source>Later</source>
-        <translation>Più tardi</translation>
     </message>
     <message>
         <source>%1 is plugged in, but the kernel %2 is too old: Linux %3 or newer is needed.</source>
@@ -909,6 +853,65 @@
     <message>
         <source>pkexec could not be started. Run in a terminal: %1</source>
         <translation>Impossibile avviare pkexec. Esegui in un terminale: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsMenu</name>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Impostazioni</translation>
+    </message>
+    <message>
+        <source>Start the daemon at login</source>
+        <translation>Avvia il demone all’accesso</translation>
+    </message>
+    <message>
+        <source>Show the tray icon at login</source>
+        <translation>Mostra l’icona di notifica all’accesso</translation>
+    </message>
+    <message>
+        <source>Tray icon at login</source>
+        <translation>Icona di notifica all’accesso</translation>
+    </message>
+    <message>
+        <source>Allow LED control...</source>
+        <translation>Consenti il controllo dei LED…</translation>
+    </message>
+    <message>
+        <source>LED control</source>
+        <translation>Controllo dei LED</translation>
+    </message>
+    <message>
+        <source>Your user was added to the group &quot;gkey&quot;. Log out completely and back in (or restart the computer) so that the change takes effect.</source>
+        <translation>Il tuo utente è stato aggiunto al gruppo «gkey». Esci completamente e rientra (o riavvia il computer) perché la modifica abbia effetto.</translation>
+    </message>
+    <message>
+        <source>The systemd user unit gkeyd.service is not installed.</source>
+        <translation>L’unità utente systemd gkeyd.service non è installata.</translation>
+    </message>
+    <message>
+        <source>Set up gkey-config</source>
+        <translation>Configura gkey-config</translation>
+    </message>
+    <message>
+        <source>Recommended for everyday use (can be changed later in the Settings menu):</source>
+        <translation>Consigliato per l’uso quotidiano (modificabile in seguito dal menu «Impostazioni»):</translation>
+    </message>
+    <message>
+        <source>Start the daemon gkeyd at every login</source>
+        <translation>Avvia il demone gkeyd a ogni accesso</translation>
+    </message>
+    <message>
+        <source>Allow LED control (group &quot;gkey&quot;; asks for the administrator password)</source>
+        <translation>Consenti il controllo dei LED (gruppo «gkey»; chiede la password di amministratore)</translation>
+    </message>
+    <message>
+        <source>Set up</source>
+        <translation>Configura</translation>
+    </message>
+    <message>
+        <source>Later</source>
+        <translation>Più tardi</translation>
     </message>
 </context>
 <context>

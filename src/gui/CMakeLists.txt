@@ -26,6 +26,8 @@ add_executable(gkey-config
     ProfileActions.h
     SessionSetup.cpp
     SessionSetup.h
+    SettingsMenu.cpp
+    SettingsMenu.h
     StickPage.cpp
     StickPage.h
     TrayController.cpp

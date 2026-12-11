@@ -17,19 +17,17 @@
 #include "ProfileStore.h"
 #include "SessionSetup.h"
 #include "Settings.h"
+#include "SettingsMenu.h"
 #include "StickPage.h"
 #include "TrayController.h"
 
 #include <QAction>
 #include <QApplication>
 #include <QButtonGroup>
-#include <QCheckBox>
 #include <QCloseEvent>
 #include <QColorDialog>
 #include <QComboBox>
 #include <QDesktopServices>
-#include <QDialog>
-#include <QDialogButtonBox>
 #include <QDir>
 #include <QFormLayout>
 #include <QHBoxLayout>
@@ -40,7 +38,6 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QPushButton>
-#include <QSettings>
 #include <QSplitter>
 #include <QStatusBar>
 #include <QTabWidget>
@@ -48,7 +45,6 @@
 #include <QToolBar>
 #include <QToolButton>
 #include <QUrl>
-#include <QVBoxLayout>
 
 #include <linux/input-event-codes.h>
 
@@ -102,7 +98,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     m_macros = new MacroStore(ConfigPaths::macroDir(), this);
     m_settings = new Settings(ConfigPaths::settingsFile(), this);
     m_session = new SessionSetup(this);
-    m_firstRunPending = !QSettings().value(QStringLiteral("setup/done"), false).toBool();
     m_tray = new TrayController(this, appIcon());
     connect(m_tray, &TrayController::openRequested, this, &MainWindow::showWindow);
     connect(m_tray, &TrayController::toggleRequested, this, [this] {
@@ -149,7 +144,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
             updateDaemonState();
     });
     connect(m_macros, &MacroStore::changed, this, [this] { m_bindingEditor->setMacroNames(m_macros->names()); });
-    connect(m_session, &SessionSetup::daemonAutostartChanged, this, &MainWindow::onDaemonAutostartChanged);
     connect(m_session, &SessionSetup::failed, this,
             [this](const QString &message) { statusBar()->showMessage(message, 8000); });
     connect(m_session, &SessionSetup::ledAccessFinished, this, &MainWindow::onLedAccessFinished);
@@ -313,23 +307,8 @@ void MainWindow::setupUi()
     fileMenu->addAction(tr("Open macro folder"), this, [this] { openFolder(m_macros->directory()); });
     fileMenu->addSeparator();
     fileMenu->addAction(tr("&Quit"), QKeySequence::Quit, this, &MainWindow::quit);
-    QMenu *settingsMenu = menuBar()->addMenu(tr("&Settings"));
-    m_daemonAutostartAction = settingsMenu->addAction(tr("Start the daemon at login"));
-    m_daemonAutostartAction->setCheckable(true);
-    m_daemonAutostartAction->setEnabled(false);
-    connect(m_daemonAutostartAction, &QAction::triggered, m_session, &SessionSetup::setDaemonAutostart);
-    m_trayAutostartAction = settingsMenu->addAction(tr("Show the tray icon at login"));
-    m_trayAutostartAction->setCheckable(true);
-    m_trayAutostartAction->setChecked(m_session->trayAutostart());
-    connect(m_trayAutostartAction, &QAction::triggered, this, [this](bool enabled) {
-        QString error;
-        if (!m_session->setTrayAutostart(enabled, &error))
-            QMessageBox::warning(this, tr("Tray icon at login"), error);
-        m_trayAutostartAction->setChecked(m_session->trayAutostart());
-    });
-    settingsMenu->addMenu(m_tray->styleMenu());
-    settingsMenu->addSeparator();
-    m_ledAccessAction = settingsMenu->addAction(tr("Allow LED control..."), m_session, &SessionSetup::requestLedAccess);
+    m_settingsMenu = new SettingsMenu(this, m_session, m_tray->styleMenu());
+    menuBar()->addMenu(m_settingsMenu->menu());
 
     QMenu *helpMenu = menuBar()->addMenu(tr("&Help"));
     helpMenu->addAction(tr("About"), this, [this] {
@@ -669,77 +648,13 @@ void MainWindow::updateLedHint()
                   "Replug the device; if that does not help, log out completely and back in.");
     }
     m_backlightPage->setLedHint(text, canRequest);
-    m_ledAccessAction->setEnabled(canRequest);
+    m_settingsMenu->setLedRequestable(canRequest);
 }
 
 void MainWindow::onLedAccessFinished(bool success, const QString &message)
 {
     updateLedHint();
-    if (success) {
-        QMessageBox::information(this, tr("LED control"),
-                                 tr("Your user was added to the group \"gkey\". Log out completely and back in "
-                                    "(or restart the computer) so that the change takes effect."));
-    } else {
-        QMessageBox::warning(this, tr("LED control"), message);
-    }
-}
-
-void MainWindow::onDaemonAutostartChanged()
-{
-    const SessionSetup::DaemonAutostart state = m_session->daemonAutostart();
-    const bool installed =
-        state != SessionSetup::DaemonAutostart::NotInstalled && state != SessionSetup::DaemonAutostart::Unknown;
-    m_daemonAutostartAction->setEnabled(installed);
-    m_daemonAutostartAction->setChecked(state == SessionSetup::DaemonAutostart::Enabled);
-    m_daemonAutostartAction->setToolTip(installed ? QString()
-                                                  : tr("The systemd user unit gkeyd.service is not installed."));
-    if (m_firstRunPending && isVisible())
-        QTimer::singleShot(300, this, &MainWindow::askFirstRunSetup);
-}
-
-// First start of the window: offer the daemon autostart and LED access in one dialog.
-void MainWindow::askFirstRunSetup()
-{
-    if (!m_firstRunPending || m_session->daemonAutostart() == SessionSetup::DaemonAutostart::Unknown)
-        return;
-    m_firstRunPending = false;
-    QSettings().setValue(QStringLiteral("setup/done"), true);
-
-    const SessionSetup::DaemonAutostart daemon = m_session->daemonAutostart();
-    const bool offerDaemon =
-        daemon == SessionSetup::DaemonAutostart::Disabled || daemon == SessionSetup::DaemonAutostart::Masked;
-    const GroupAccess::State group = m_session->ledGroupState();
-    const bool offerLed = group == GroupAccess::State::NotMember || group == GroupAccess::State::Missing;
-    if (!offerDaemon && !offerLed)
-        return;
-
-    QDialog dialog(this);
-    dialog.setWindowTitle(tr("Set up gkey-config"));
-    auto *layout = new QVBoxLayout(&dialog);
-    auto *intro = new QLabel(tr("Recommended for everyday use (can be changed later in the Settings menu):"), &dialog);
-    intro->setWordWrap(true);
-    layout->addWidget(intro);
-    auto *daemonBox = new QCheckBox(tr("Start the daemon gkeyd at every login"), &dialog);
-    daemonBox->setChecked(true);
-    daemonBox->setVisible(offerDaemon);
-    layout->addWidget(daemonBox);
-    auto *ledBox =
-        new QCheckBox(tr("Allow LED control (group \"gkey\"; asks for the administrator password)"), &dialog);
-    ledBox->setChecked(true);
-    ledBox->setVisible(offerLed);
-    layout->addWidget(ledBox);
-    auto *buttons = new QDialogButtonBox(&dialog);
-    buttons->addButton(tr("Set up"), QDialogButtonBox::AcceptRole);
-    buttons->addButton(tr("Later"), QDialogButtonBox::RejectRole);
-    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-    layout->addWidget(buttons);
-    if (dialog.exec() != QDialog::Accepted)
-        return;
-    if (offerDaemon && daemonBox->isChecked())
-        m_session->setDaemonAutostart(true);
-    if (offerLed && ledBox->isChecked())
-        m_session->requestLedAccess();
+    m_settingsMenu->reportLedAccess(success, message);
 }
 
 void MainWindow::runSystemctl(const QString &verb)
@@ -758,7 +673,7 @@ bool MainWindow::hasTray() const
 
 bool MainWindow::setupTray()
 {
-    return m_tray->setup(m_daemonAutostartAction);
+    return m_tray->setup(m_settingsMenu->daemonAutostartAction());
 }
 
 void MainWindow::showWindow()
@@ -769,8 +684,7 @@ void MainWindow::showWindow()
         show();
     raise();
     activateWindow();
-    if (m_firstRunPending)
-        QTimer::singleShot(300, this, &MainWindow::askFirstRunSetup);
+    m_settingsMenu->windowShown();
 }
 
 // Unsaved steps of a macro would be lost when the program ends: show them and ask.

@@ -23,10 +23,10 @@ class MacroEditor;
 class MacroStore;
 class ProfileStore;
 class SessionSetup;
+class SettingsMenu;
 class TrayController;
 class QAction;
 class QButtonGroup;
-class QCheckBox;
 class QComboBox;
 class QLabel;
 class QMenu;
@@ -93,8 +93,6 @@ private:
     QString diagnosisText() const;
     void openFolder(const QString &path);
     void onLedAccessFinished(bool success, const QString &message);
-    void onDaemonAutostartChanged();
-    void askFirstRunSetup();
 
     ModelRegistry m_registry;
     DaemonClient *m_client = nullptr;
@@ -119,10 +117,7 @@ private:
     Settings *m_settings = nullptr;
     BacklightPage *m_backlightPage = nullptr;
     SessionSetup *m_session = nullptr;
-    QAction *m_daemonAutostartAction = nullptr;
-    QAction *m_trayAutostartAction = nullptr;
-    QAction *m_ledAccessAction = nullptr;
-    bool m_firstRunPending = false;
+    SettingsMenu *m_settingsMenu = nullptr;
     QLabel *m_daemonLabel = nullptr;
     QPushButton *m_daemonButton = nullptr;
 
