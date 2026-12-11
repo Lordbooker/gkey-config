@@ -535,22 +535,6 @@
         <translation>Gerenciar</translation>
     </message>
     <message>
-        <source>New...</source>
-        <translation>Novo…</translation>
-    </message>
-    <message>
-        <source>Duplicate...</source>
-        <translation>Duplicar…</translation>
-    </message>
-    <message>
-        <source>Rename...</source>
-        <translation>Renomear…</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Excluir</translation>
-    </message>
-    <message>
         <source> Layer: </source>
         <translation> Camada: </translation>
     </message>
@@ -621,50 +605,6 @@
     <message>
         <source>Saved</source>
         <translation>Salvo</translation>
-    </message>
-    <message>
-        <source>New profile</source>
-        <translation>Novo perfil</translation>
-    </message>
-    <message>
-        <source>Name:</source>
-        <translation>Nome:</translation>
-    </message>
-    <message>
-        <source>A profile &quot;%1&quot; already exists.</source>
-        <translation>Já existe um perfil “%1”.</translation>
-    </message>
-    <message>
-        <source>Duplicate profile</source>
-        <translation>Duplicar perfil</translation>
-    </message>
-    <message>
-        <source>Name of the copy:</source>
-        <translation>Nome da cópia:</translation>
-    </message>
-    <message>
-        <source>%1 (copy)</source>
-        <translation>%1 (cópia)</translation>
-    </message>
-    <message>
-        <source>Rename profile</source>
-        <translation>Renomear perfil</translation>
-    </message>
-    <message>
-        <source>New name:</source>
-        <translation>Novo nome:</translation>
-    </message>
-    <message>
-        <source>Delete profile</source>
-        <translation>Excluir perfil</translation>
-    </message>
-    <message>
-        <source>The last profile cannot be deleted.</source>
-        <translation>O último perfil não pode ser excluído.</translation>
-    </message>
-    <message>
-        <source>Delete the profile &quot;%1&quot;?</source>
-        <translation>Excluir o perfil “%1”?</translation>
     </message>
     <message>
         <source>Stick directions of layer M%1 bound to W, A, S, D</source>
@@ -853,12 +793,71 @@
         <translation>Monocromático escuro (para painéis claros)</translation>
     </message>
     <message>
+        <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
+        <translation>Macro “%1” renomeada para “%2”; associações de teclas atualizadas: %3</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileActions</name>
+    <message>
+        <source>New...</source>
+        <translation>Novo…</translation>
+    </message>
+    <message>
+        <source>Duplicate...</source>
+        <translation>Duplicar…</translation>
+    </message>
+    <message>
+        <source>Rename...</source>
+        <translation>Renomear…</translation>
+    </message>
+    <message>
         <source>Export...</source>
         <translation>Exportar…</translation>
     </message>
     <message>
         <source>Import...</source>
         <translation>Importar…</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Excluir</translation>
+    </message>
+    <message>
+        <source>Save profile</source>
+        <translation>Salvar perfil</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Novo perfil</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>A profile &quot;%1&quot; already exists.</source>
+        <translation>Já existe um perfil “%1”.</translation>
+    </message>
+    <message>
+        <source>Duplicate profile</source>
+        <translation>Duplicar perfil</translation>
+    </message>
+    <message>
+        <source>Name of the copy:</source>
+        <translation>Nome da cópia:</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1 (cópia)</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Renomear perfil</translation>
+    </message>
+    <message>
+        <source>New name:</source>
+        <translation>Novo nome:</translation>
     </message>
     <message>
         <source>Export profile</source>
@@ -917,8 +916,16 @@
         <translation>Associações que este dispositivo não pode usar (mantidas, mas inativas): %1</translation>
     </message>
     <message>
-        <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
-        <translation>Macro “%1” renomeada para “%2”; associações de teclas atualizadas: %3</translation>
+        <source>Delete profile</source>
+        <translation>Excluir perfil</translation>
+    </message>
+    <message>
+        <source>The last profile cannot be deleted.</source>
+        <translation>O último perfil não pode ser excluído.</translation>
+    </message>
+    <message>
+        <source>Delete the profile &quot;%1&quot;?</source>
+        <translation>Excluir o perfil “%1”?</translation>
     </message>
 </context>
 <context>

@@ -80,12 +80,8 @@ private:
     void onProfileActivated(int index);
     void onModeClicked(int mode);
     void onBindingChanged(const QString &keyId, const std::optional<Action> &action);
-    void onNewProfile();
-    void onDuplicateProfile();
-    void onRenameProfile();
-    void onExportProfile();
-    void onImportProfile();
-    void onDeleteProfile();
+    // After a profile action (ProfileActions): show the profile and activate it.
+    void onProfileChosen(const QString &modelId, const QString &name);
     void onStickSettingsChanged(const StickSettings &settings);
     void onStickWasd();
     void onStickCalibrate();

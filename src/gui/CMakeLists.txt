@@ -22,6 +22,8 @@ add_executable(gkey-config
     MacroEditor.h
     MainWindow.cpp
     MainWindow.h
+    ProfileActions.cpp
+    ProfileActions.h
     SessionSetup.cpp
     SessionSetup.h
     StickPage.cpp

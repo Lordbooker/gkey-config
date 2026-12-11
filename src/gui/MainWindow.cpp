@@ -13,8 +13,8 @@
 #include "LcdPage.h"
 #include "MacroEditor.h"
 #include "MacroStore.h"
+#include "ProfileActions.h"
 #include "ProfileStore.h"
-#include "ProfileTransfer.h"
 #include "SessionSetup.h"
 #include "Settings.h"
 #include "StickPage.h"
@@ -32,11 +32,8 @@
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QDir>
-#include <QFile>
-#include <QFileDialog>
 #include <QFormLayout>
 #include <QHBoxLayout>
-#include <QInputDialog>
 #include <QLabel>
 #include <QMenu>
 #include <QMenuBar>
@@ -44,7 +41,6 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QPushButton>
-#include <QSaveFile>
 #include <QSettings>
 #include <QSplitter>
 #include <QStatusBar>
@@ -56,8 +52,6 @@
 #include <QVBoxLayout>
 
 #include <linux/input-event-codes.h>
-
-#include <memory>
 
 namespace {
 
@@ -196,16 +190,11 @@ void MainWindow::setupUi()
     m_profileMenuButton = new QToolButton(this);
     m_profileMenuButton->setText(tr("Manage"));
     m_profileMenuButton->setPopupMode(QToolButton::InstantPopup);
-    auto *profileMenu = new QMenu(m_profileMenuButton);
-    profileMenu->addAction(tr("New..."), this, &MainWindow::onNewProfile);
-    profileMenu->addAction(tr("Duplicate..."), this, &MainWindow::onDuplicateProfile);
-    profileMenu->addAction(tr("Rename..."), this, &MainWindow::onRenameProfile);
-    profileMenu->addSeparator();
-    profileMenu->addAction(tr("Export..."), this, &MainWindow::onExportProfile);
-    profileMenu->addAction(tr("Import..."), this, &MainWindow::onImportProfile);
-    profileMenu->addSeparator();
-    profileMenu->addAction(tr("Delete"), this, &MainWindow::onDeleteProfile);
-    m_profileMenuButton->setMenu(profileMenu);
+    auto *profileActions = new ProfileActions(
+        this, &m_registry, m_macros, [this] { return ProfileActions::Shown{m_store, m_model.id(), m_profileName}; });
+    connect(profileActions, &ProfileActions::profileChosen, this, &MainWindow::onProfileChosen);
+    connect(profileActions, &ProfileActions::message, statusBar(), &QStatusBar::showMessage);
+    m_profileMenuButton->setMenu(profileActions->createMenu(m_profileMenuButton));
     toolbar->addWidget(m_profileMenuButton);
 
     toolbar->addSeparator();
@@ -521,209 +510,13 @@ void MainWindow::onBindingChanged(const QString &keyId, const std::optional<Acti
     }
 }
 
-void MainWindow::onNewProfile()
+void MainWindow::onProfileChosen(const QString &modelId, const QString &name)
 {
-    bool ok = false;
-    const QString name =
-        QInputDialog::getText(this, tr("New profile"), tr("Name:"), QLineEdit::Normal, {}, &ok).trimmed();
-    if (!ok || name.isEmpty())
-        return;
-    if (m_store->profile(name)) {
-        QMessageBox::warning(this, tr("New profile"), tr("A profile \"%1\" already exists.").arg(name));
-        return;
-    }
-    Profile profile;
-    profile.setName(name);
-    if (saveProfile(profile)) {
-        m_profileName = name;
-        reloadProfiles();
-        if (m_client->available())
-            m_client->setProfile(m_model.id(), name);
-    }
-}
-
-void MainWindow::onDuplicateProfile()
-{
-    const Profile *current = currentProfile();
-    if (!current)
-        return;
-    bool ok = false;
-    const QString name = QInputDialog::getText(this, tr("Duplicate profile"), tr("Name of the copy:"),
-                                               QLineEdit::Normal, tr("%1 (copy)").arg(current->name()), &ok)
-                             .trimmed();
-    if (!ok || name.isEmpty())
-        return;
-    if (m_store->profile(name)) {
-        QMessageBox::warning(this, tr("Duplicate profile"), tr("A profile \"%1\" already exists.").arg(name));
-        return;
-    }
-    Profile copy = *current;
-    copy.setName(name);
-    if (saveProfile(copy)) {
-        m_profileName = name;
-        reloadProfiles();
-        if (m_client->available())
-            m_client->setProfile(m_model.id(), name);
-    }
-}
-
-// One file with the profile and the macros it plays, to share or back up.
-void MainWindow::onExportProfile()
-{
-    const Profile *current = currentProfile();
-    if (!current)
-        return;
-    QString fileName = current->name();
-    fileName.replace(u'/', u'_');
-    const QString path = QFileDialog::getSaveFileName(
-        this, tr("Export profile"), QDir::home().filePath(fileName + QStringLiteral(".json")), tr("Profiles (*.json)"));
-    if (path.isEmpty())
-        return;
-    QStringList missing;
-    const QByteArray exported = ProfileTransfer::exportProfile(m_model.id(), *current, *m_macros, &missing);
-    QSaveFile file(path);
-    if (!file.open(QIODevice::WriteOnly) || file.write(exported) < 0 || !file.commit()) {
-        QMessageBox::warning(this, tr("Export profile"), QStringLiteral("%1: %2").arg(path, file.errorString()));
-        return;
-    }
-    if (!missing.isEmpty()) {
-        QMessageBox::information(this, tr("Export profile"),
-                                 tr("The profile is exported. These macros it plays do not exist and are not in "
-                                    "the file:\n%1")
-                                     .arg(missing.join(u'\n')));
-    } else {
-        statusBar()->showMessage(tr("Profile exported to %1").arg(path), 6000);
-    }
-}
-
-// Imports an export (or a plain profile file) for the model it belongs to.
-// Nothing existing is overwritten: a taken profile name is asked about, macros
-// whose names are taken by different macros are saved as copies.
-void MainWindow::onImportProfile()
-{
-    const QString path = QFileDialog::getOpenFileName(this, tr("Import profile"), QDir::homePath(),
-                                                      tr("Profiles (*.json);;All files (*)"));
-    if (path.isEmpty())
-        return;
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly)) {
-        QMessageBox::warning(this, tr("Import profile"), QStringLiteral("%1: %2").arg(path, file.errorString()));
-        return;
-    }
-    auto imported = ProfileTransfer::parse(file.read(ProfileTransfer::MaxFileSize + 1), m_model.id());
-    if (!imported) {
-        QMessageBox::warning(this, tr("Import profile"), QStringLiteral("%1: %2").arg(path, imported.error()));
-        return;
-    }
-    const DeviceModel *model = m_registry.findById(imported->modelId);
-    if (!model) {
-        QMessageBox::warning(this, tr("Import profile"),
-                             tr("The profile belongs to the device model \"%1\", which this version does not know.")
-                                 .arg(imported->modelId));
-        return;
-    }
-
-    // The profiles of that model (the shown ones, or those of another model).
-    std::unique_ptr<ProfileStore> otherStore;
-    ProfileStore *store = m_store;
-    if (model->id() != m_model.id() || !store) {
-        otherStore = std::make_unique<ProfileStore>(*model, ConfigPaths::profileDir(model->id()));
-        store = otherStore.get();
-    }
-
-    Profile &profile = imported->profile;
-    QString name = profile.name();
-    while (store->profile(name)) {
-        bool ok = false;
-        const QString suggestion =
-            ProfileTransfer::uniqueName(name, [store](const QString &candidate) { return store->profile(candidate); });
-        name = QInputDialog::getText(this, tr("Import profile"),
-                                     tr("A profile \"%1\" already exists for the %2. Name of the imported profile:")
-                                         .arg(name, model->name()),
-                                     QLineEdit::Normal, suggestion, &ok)
-                   .trimmed();
-        if (!ok || name.isEmpty())
-            return;
-    }
-    profile.setName(name);
-    profile.validateFor(*model);
-
-    const ProfileTransfer::MacroPlan plan = ProfileTransfer::planMacros(imported->macros, *m_macros);
-    QString error;
-    if (!ProfileTransfer::applyMacros(plan, *m_macros, profile, &error) || !store->save(profile, &error)) {
-        QMessageBox::warning(this, tr("Import profile"), error);
-        return;
-    }
-
-    // Show the imported profile (switching to its device if needed).
-    if (model->id() != m_model.id())
-        showModel(model->id());
-    m_store->reload();
+    if (modelId != m_model.id())
+        showModel(modelId);
+    if (m_store)
+        m_store->reload();
     m_profileName = name;
-    reloadProfiles();
-    if (m_client->available())
-        m_client->setProfile(m_model.id(), name);
-
-    QStringList report{tr("Imported the profile \"%1\" for the %2.").arg(name, model->name())};
-    const int added = static_cast<int>(plan.save.size()) - static_cast<int>(plan.renamed.size());
-    if (added > 0)
-        report.append(tr("New macros: %1").arg(added));
-    if (!plan.reused.isEmpty())
-        report.append(
-            tr("Macros that existed already with the same steps: %1").arg(plan.reused.join(QStringLiteral(", "))));
-    if (!plan.renamed.isEmpty()) {
-        QStringList renamed;
-        for (auto it = plan.renamed.constBegin(); it != plan.renamed.constEnd(); ++it)
-            renamed.append(QStringLiteral("%1 → %2").arg(it.key(), it.value()));
-        report.append(
-            tr("Macros whose names were taken by different macros, imported as copies:\n%1").arg(renamed.join(u'\n')));
-    }
-    if (!profile.warnings().isEmpty())
-        report.append(tr("Bindings this device cannot use (kept, but inactive): %1").arg(profile.warnings().size()));
-    QMessageBox::information(this, tr("Import profile"), report.join(QStringLiteral("\n\n")));
-}
-
-void MainWindow::onRenameProfile()
-{
-    const Profile *current = currentProfile();
-    if (!current)
-        return;
-    const QString oldName = current->name();
-    bool ok = false;
-    const QString name =
-        QInputDialog::getText(this, tr("Rename profile"), tr("New name:"), QLineEdit::Normal, oldName, &ok).trimmed();
-    if (!ok || name.isEmpty() || name == oldName)
-        return;
-    QString error;
-    if (!m_store->rename(oldName, name, &error)) {
-        QMessageBox::warning(this, tr("Rename profile"), error);
-        return;
-    }
-    m_profileName = name;
-    reloadProfiles();
-    if (m_client->available())
-        m_client->setProfile(m_model.id(), name);
-}
-
-void MainWindow::onDeleteProfile()
-{
-    const Profile *current = currentProfile();
-    if (!current)
-        return;
-    if (m_store->names().size() <= 1) {
-        QMessageBox::information(this, tr("Delete profile"), tr("The last profile cannot be deleted."));
-        return;
-    }
-    const QString name = current->name();
-    if (QMessageBox::question(this, tr("Delete profile"), tr("Delete the profile \"%1\"?").arg(name)) !=
-        QMessageBox::Yes)
-        return;
-    QString error;
-    if (!m_store->remove(name, &error)) {
-        QMessageBox::warning(this, tr("Delete profile"), error);
-        return;
-    }
-    m_profileName.clear();
     reloadProfiles();
     if (m_client->available())
         m_client->setProfile(m_model.id(), m_profileName);
