@@ -7,7 +7,6 @@
 #include "Profile.h"
 
 #include <QMainWindow>
-#include <QSystemTrayIcon>
 
 #include <optional>
 
@@ -24,6 +23,7 @@ class MacroEditor;
 class MacroStore;
 class ProfileStore;
 class SessionSetup;
+class TrayController;
 class QAction;
 class QButtonGroup;
 class QCheckBox;
@@ -45,7 +45,7 @@ public:
 
     // Creates the tray icon when a system tray is available; returns true if it exists.
     bool setupTray();
-    bool hasTray() const { return m_tray != nullptr; }
+    bool hasTray() const;
 
     void showWindow();
 
@@ -66,7 +66,6 @@ private:
     void setupUi();
     // Ends the program (window and tray icon); asks first if a macro has unsaved changes.
     void quit();
-    QIcon trayIcon() const;
     bool confirmUnsavedMacro();
     void selectModel(const QString &modelId);
     void reloadProfiles();
@@ -122,15 +121,11 @@ private:
     SessionSetup *m_session = nullptr;
     QAction *m_daemonAutostartAction = nullptr;
     QAction *m_trayAutostartAction = nullptr;
-    QMenu *m_trayIconMenu = nullptr;   // colour or one-colour variant of the tray icon
     QAction *m_ledAccessAction = nullptr;
     bool m_firstRunPending = false;
     QLabel *m_daemonLabel = nullptr;
     QPushButton *m_daemonButton = nullptr;
 
-    QSystemTrayIcon *m_tray = nullptr;
-    QAction *m_trayStatus = nullptr;
-    QAction *m_trayStartStop = nullptr;
+    TrayController *m_tray = nullptr;
     bool m_quitting = false;
-    bool m_trayHintShown = false;
 };

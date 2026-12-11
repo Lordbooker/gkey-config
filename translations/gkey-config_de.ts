@@ -623,32 +623,8 @@
         <translation>Daemon starten</translation>
     </message>
     <message>
-        <source>Daemon: running</source>
-        <translation>Daemon: läuft</translation>
-    </message>
-    <message>
-        <source>Daemon: stopped</source>
-        <translation>Daemon: gestoppt</translation>
-    </message>
-    <message>
-        <source>Stop daemon</source>
-        <translation>Daemon stoppen</translation>
-    </message>
-    <message>
         <source>systemctl --user %1 gkeyd failed: %2</source>
         <translation>systemctl --user %1 gkeyd fehlgeschlagen: %2</translation>
-    </message>
-    <message>
-        <source>Open configuration</source>
-        <translation>Konfiguration öffnen</translation>
-    </message>
-    <message>
-        <source>Quit tray icon</source>
-        <translation>Tray-Symbol beenden</translation>
-    </message>
-    <message>
-        <source>Still running in the system tray. The daemon keeps working without it.</source>
-        <translation>Läuft im Hintergrund weiter (Symbol in der Systemleiste). Der Daemon arbeitet auch ohne das Programm.</translation>
     </message>
     <message>
         <source>Stick</source>
@@ -775,22 +751,6 @@
     <message>
         <source>The stick directions are only used in the stick mode &quot;Keys (four directions)&quot;.</source>
         <translation>Die Stick-Richtungen werden nur im Stick-Modus „Tasten (vier Richtungen)“ verwendet.</translation>
-    </message>
-    <message>
-        <source>Tray icon</source>
-        <translation>Tray-Symbol</translation>
-    </message>
-    <message>
-        <source>In colour</source>
-        <translation>Farbig</translation>
-    </message>
-    <message>
-        <source>One colour, light (for dark panels)</source>
-        <translation>Einfarbig hell (für dunkle Leisten)</translation>
-    </message>
-    <message>
-        <source>One colour, dark (for light panels)</source>
-        <translation>Einfarbig dunkel (für helle Leisten)</translation>
     </message>
     <message>
         <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
@@ -1028,6 +988,61 @@
     <message>
         <source>The stick scrolls vertically and horizontally.</source>
         <translation>Der Stick scrollt senkrecht und waagerecht.</translation>
+    </message>
+</context>
+<context>
+    <name>TrayController</name>
+    <message>
+        <source>Tray icon</source>
+        <translation>Tray-Symbol</translation>
+    </message>
+    <message>
+        <source>In colour</source>
+        <translation>Farbig</translation>
+    </message>
+    <message>
+        <source>One colour, light (for dark panels)</source>
+        <translation>Einfarbig hell (für dunkle Leisten)</translation>
+    </message>
+    <message>
+        <source>One colour, dark (for light panels)</source>
+        <translation>Einfarbig dunkel (für helle Leisten)</translation>
+    </message>
+    <message>
+        <source>G-Key Configuration</source>
+        <translation>G-Tasten-Konfiguration</translation>
+    </message>
+    <message>
+        <source>Open configuration</source>
+        <translation>Konfiguration öffnen</translation>
+    </message>
+    <message>
+        <source>Restart daemon</source>
+        <translation>Daemon neu starten</translation>
+    </message>
+    <message>
+        <source>Quit tray icon</source>
+        <translation>Tray-Symbol beenden</translation>
+    </message>
+    <message>
+        <source>Daemon: running</source>
+        <translation>Daemon: läuft</translation>
+    </message>
+    <message>
+        <source>Daemon: stopped</source>
+        <translation>Daemon: gestoppt</translation>
+    </message>
+    <message>
+        <source>Stop daemon</source>
+        <translation>Daemon stoppen</translation>
+    </message>
+    <message>
+        <source>Start daemon</source>
+        <translation>Daemon starten</translation>
+    </message>
+    <message>
+        <source>Still running in the system tray. The daemon keeps working without it.</source>
+        <translation>Läuft im Hintergrund weiter (Symbol in der Systemleiste). Der Daemon arbeitet auch ohne das Programm.</translation>
     </message>
 </context>
 <context>

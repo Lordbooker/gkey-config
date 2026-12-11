@@ -643,32 +643,8 @@
         <translation>Démarrer le démon</translation>
     </message>
     <message>
-        <source>Daemon: running</source>
-        <translation>Démon&#xa0;: actif</translation>
-    </message>
-    <message>
-        <source>Daemon: stopped</source>
-        <translation>Démon&#xa0;: arrêté</translation>
-    </message>
-    <message>
-        <source>Stop daemon</source>
-        <translation>Arrêter le démon</translation>
-    </message>
-    <message>
         <source>systemctl --user %1 gkeyd failed: %2</source>
         <translation>Échec de systemctl --user %1 gkeyd&#xa0;: %2</translation>
-    </message>
-    <message>
-        <source>Open configuration</source>
-        <translation>Ouvrir la configuration</translation>
-    </message>
-    <message>
-        <source>Quit tray icon</source>
-        <translation>Quitter l’icône de notification</translation>
-    </message>
-    <message>
-        <source>Still running in the system tray. The daemon keeps working without it.</source>
-        <translation>Continue de fonctionner dans la zone de notification. Le démon fonctionne aussi sans le programme.</translation>
     </message>
     <message>
         <source>Allow LED control...</source>
@@ -775,22 +751,6 @@
     <message>
         <source>The stick directions are only used in the stick mode &quot;Keys (four directions)&quot;.</source>
         <translation>Les directions du joystick ne sont utilisées que dans le mode « Touches (quatre directions) ».</translation>
-    </message>
-    <message>
-        <source>Tray icon</source>
-        <translation>Icône de notification</translation>
-    </message>
-    <message>
-        <source>In colour</source>
-        <translation>En couleur</translation>
-    </message>
-    <message>
-        <source>One colour, light (for dark panels)</source>
-        <translation>Monochrome claire (pour les barres sombres)</translation>
-    </message>
-    <message>
-        <source>One colour, dark (for light panels)</source>
-        <translation>Monochrome sombre (pour les barres claires)</translation>
     </message>
     <message>
         <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
@@ -1028,6 +988,61 @@
     <message>
         <source>The stick scrolls vertically and horizontally.</source>
         <translation>Le stick fait défiler verticalement et horizontalement.</translation>
+    </message>
+</context>
+<context>
+    <name>TrayController</name>
+    <message>
+        <source>Tray icon</source>
+        <translation>Icône de notification</translation>
+    </message>
+    <message>
+        <source>In colour</source>
+        <translation>En couleur</translation>
+    </message>
+    <message>
+        <source>One colour, light (for dark panels)</source>
+        <translation>Monochrome claire (pour les barres sombres)</translation>
+    </message>
+    <message>
+        <source>One colour, dark (for light panels)</source>
+        <translation>Monochrome sombre (pour les barres claires)</translation>
+    </message>
+    <message>
+        <source>G-Key Configuration</source>
+        <translation>Configuration des touches G</translation>
+    </message>
+    <message>
+        <source>Open configuration</source>
+        <translation>Ouvrir la configuration</translation>
+    </message>
+    <message>
+        <source>Restart daemon</source>
+        <translation>Redémarrer le démon</translation>
+    </message>
+    <message>
+        <source>Quit tray icon</source>
+        <translation>Quitter l’icône de notification</translation>
+    </message>
+    <message>
+        <source>Daemon: running</source>
+        <translation>Démon&#xa0;: actif</translation>
+    </message>
+    <message>
+        <source>Daemon: stopped</source>
+        <translation>Démon&#xa0;: arrêté</translation>
+    </message>
+    <message>
+        <source>Stop daemon</source>
+        <translation>Arrêter le démon</translation>
+    </message>
+    <message>
+        <source>Start daemon</source>
+        <translation>Démarrer le démon</translation>
+    </message>
+    <message>
+        <source>Still running in the system tray. The daemon keeps working without it.</source>
+        <translation>Continue de fonctionner dans la zone de notification. Le démon fonctionne aussi sans le programme.</translation>
     </message>
 </context>
 <context>

@@ -18,10 +18,9 @@
 #include "SessionSetup.h"
 #include "Settings.h"
 #include "StickPage.h"
-#include "TrayIcon.h"
+#include "TrayController.h"
 
 #include <QAction>
-#include <QActionGroup>
 #include <QApplication>
 #include <QButtonGroup>
 #include <QCheckBox>
@@ -104,6 +103,18 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     m_settings = new Settings(ConfigPaths::settingsFile(), this);
     m_session = new SessionSetup(this);
     m_firstRunPending = !QSettings().value(QStringLiteral("setup/done"), false).toBool();
+    m_tray = new TrayController(this, appIcon());
+    connect(m_tray, &TrayController::openRequested, this, &MainWindow::showWindow);
+    connect(m_tray, &TrayController::toggleRequested, this, [this] {
+        if (isVisible() && !isMinimized())
+            hide();
+        else
+            showWindow();
+    });
+    connect(m_tray, &TrayController::startStopRequested, this,
+            [this] { runSystemctl(m_client->available() ? QStringLiteral("stop") : QStringLiteral("start")); });
+    connect(m_tray, &TrayController::restartRequested, this, [this] { runSystemctl(QStringLiteral("restart")); });
+    connect(m_tray, &TrayController::quitRequested, this, &MainWindow::quit);
 
     setWindowTitle(tr("G-Key Configuration"));
     setWindowIcon(appIcon());
@@ -316,26 +327,7 @@ void MainWindow::setupUi()
             QMessageBox::warning(this, tr("Tray icon at login"), error);
         m_trayAutostartAction->setChecked(m_session->trayAutostart());
     });
-    // Panels that show only one-colour icons (e.g. GNOME): a matching variant.
-    m_trayIconMenu = settingsMenu->addMenu(tr("Tray icon"));
-    auto *trayIconGroup = new QActionGroup(this);
-    const TrayIcon::Style current = TrayIcon::styleFromName(QSettings().value(QStringLiteral("tray/icon")).toString());
-    const std::pair<TrayIcon::Style, QString> styles[] = {
-        {TrayIcon::Style::Colour, tr("In colour")},
-        {TrayIcon::Style::Light, tr("One colour, light (for dark panels)")},
-        {TrayIcon::Style::Dark, tr("One colour, dark (for light panels)")},
-    };
-    for (const auto &[style, text] : styles) {
-        QAction *action = m_trayIconMenu->addAction(text);
-        action->setCheckable(true);
-        action->setChecked(style == current);
-        trayIconGroup->addAction(action);
-        connect(action, &QAction::triggered, this, [this, style] {
-            QSettings().setValue(QStringLiteral("tray/icon"), TrayIcon::styleName(style));
-            if (m_tray)
-                m_tray->setIcon(trayIcon());
-        });
-    }
+    settingsMenu->addMenu(m_tray->styleMenu());
     settingsMenu->addSeparator();
     m_ledAccessAction = settingsMenu->addAction(tr("Allow LED control..."), m_session, &SessionSetup::requestLedAccess);
 
@@ -601,11 +593,7 @@ void MainWindow::updateDaemonState()
     m_stickPage->setRestPosition(m_client->stickCenter(m_model.id()));
     m_stickPage->setDeviceAvailable(m_client->connectedModels().contains(m_model.id()));
     m_lcdPage->setStatus({m_model.name(), m_profileName, m_mode, m_client->recording()});
-
-    if (m_trayStatus) {
-        m_trayStatus->setText(available ? tr("Daemon: running") : tr("Daemon: stopped"));
-        m_trayStartStop->setText(available ? tr("Stop daemon") : tr("Start daemon"));
-    }
+    m_tray->setDaemonRunning(available);
 }
 
 QString MainWindow::diagnosisText() const
@@ -763,47 +751,14 @@ void MainWindow::runSystemctl(const QString &verb)
     });
 }
 
-bool MainWindow::setupTray()
+bool MainWindow::hasTray() const
 {
-    if (m_tray)
-        return true;
-    if (!QSystemTrayIcon::isSystemTrayAvailable())
-        return false;
-
-    m_tray = new QSystemTrayIcon(trayIcon(), this);
-    m_tray->setToolTip(tr("G-Key Configuration"));
-    auto *menu = new QMenu(this);
-    menu->addAction(tr("Open configuration"), this, &MainWindow::showWindow);
-    menu->addSeparator();
-    m_trayStatus = menu->addAction(QString());
-    m_trayStatus->setEnabled(false);
-    m_trayStartStop = menu->addAction(QString(), this, [this] {
-        runSystemctl(m_client->available() ? QStringLiteral("stop") : QStringLiteral("start"));
-    });
-    menu->addAction(tr("Restart daemon"), this, [this] { runSystemctl(QStringLiteral("restart")); });
-    menu->addAction(m_daemonAutostartAction);
-    menu->addMenu(m_trayIconMenu);
-    menu->addSeparator();
-    menu->addAction(tr("Quit tray icon"), this, &MainWindow::quit);
-    m_tray->setContextMenu(menu);
-    connect(m_tray, &QSystemTrayIcon::activated, this, [this](QSystemTrayIcon::ActivationReason reason) {
-        if (reason == QSystemTrayIcon::Trigger) {
-            if (isVisible() && !isMinimized())
-                hide();
-            else
-                showWindow();
-        }
-    });
-    m_tray->show();
-    updateDaemonState();
-    return true;
+    return m_tray->exists();
 }
 
-// The tray icon in the variant chosen under Settings > Tray icon.
-QIcon MainWindow::trayIcon() const
+bool MainWindow::setupTray()
 {
-    const QString name = QSettings().value(QStringLiteral("tray/icon")).toString();
-    return TrayIcon::icon(TrayIcon::styleFromName(name), appIcon());
+    return m_tray->setup(m_daemonAutostartAction);
 }
 
 void MainWindow::showWindow()
@@ -843,14 +798,9 @@ void MainWindow::closeEvent(QCloseEvent *event)
 {
     if (m_macroEditor->isRecording())
         m_macroEditor->setRecordingFromDevice(false);
-    if (m_tray && !m_quitting) {
+    if (m_tray->exists() && !m_quitting) {
         hide();
-        if (!m_trayHintShown) {
-            m_trayHintShown = true;
-            m_tray->showMessage(tr("G-Key Configuration"),
-                                tr("Still running in the system tray. The daemon keeps working without it."),
-                                QSystemTrayIcon::Information, 4000);
-        }
+        m_tray->showClosedHint();
         event->ignore();
         return;
     }

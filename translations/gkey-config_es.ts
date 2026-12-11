@@ -643,32 +643,8 @@
         <translation>Iniciar demonio</translation>
     </message>
     <message>
-        <source>Daemon: running</source>
-        <translation>Demonio: en ejecución</translation>
-    </message>
-    <message>
-        <source>Daemon: stopped</source>
-        <translation>Demonio: detenido</translation>
-    </message>
-    <message>
-        <source>Stop daemon</source>
-        <translation>Detener demonio</translation>
-    </message>
-    <message>
         <source>systemctl --user %1 gkeyd failed: %2</source>
         <translation>systemctl --user %1 gkeyd falló: %2</translation>
-    </message>
-    <message>
-        <source>Open configuration</source>
-        <translation>Abrir configuración</translation>
-    </message>
-    <message>
-        <source>Quit tray icon</source>
-        <translation>Salir del icono de bandeja</translation>
-    </message>
-    <message>
-        <source>Still running in the system tray. The daemon keeps working without it.</source>
-        <translation>Sigue ejecutándose en la bandeja del sistema. El demonio funciona también sin el programa.</translation>
     </message>
     <message>
         <source>Allow LED control...</source>
@@ -775,22 +751,6 @@
     <message>
         <source>The stick directions are only used in the stick mode &quot;Keys (four directions)&quot;.</source>
         <translation>Las direcciones del stick solo se usan en el modo «Teclas (cuatro direcciones)».</translation>
-    </message>
-    <message>
-        <source>Tray icon</source>
-        <translation>Icono de la bandeja</translation>
-    </message>
-    <message>
-        <source>In colour</source>
-        <translation>En color</translation>
-    </message>
-    <message>
-        <source>One colour, light (for dark panels)</source>
-        <translation>Monocromo claro (para paneles oscuros)</translation>
-    </message>
-    <message>
-        <source>One colour, dark (for light panels)</source>
-        <translation>Monocromo oscuro (para paneles claros)</translation>
     </message>
     <message>
         <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
@@ -1028,6 +988,61 @@
     <message>
         <source>The stick scrolls vertically and horizontally.</source>
         <translation>El stick desplaza en vertical y en horizontal.</translation>
+    </message>
+</context>
+<context>
+    <name>TrayController</name>
+    <message>
+        <source>Tray icon</source>
+        <translation>Icono de la bandeja</translation>
+    </message>
+    <message>
+        <source>In colour</source>
+        <translation>En color</translation>
+    </message>
+    <message>
+        <source>One colour, light (for dark panels)</source>
+        <translation>Monocromo claro (para paneles oscuros)</translation>
+    </message>
+    <message>
+        <source>One colour, dark (for light panels)</source>
+        <translation>Monocromo oscuro (para paneles claros)</translation>
+    </message>
+    <message>
+        <source>G-Key Configuration</source>
+        <translation>Configuración de teclas G</translation>
+    </message>
+    <message>
+        <source>Open configuration</source>
+        <translation>Abrir configuración</translation>
+    </message>
+    <message>
+        <source>Restart daemon</source>
+        <translation>Reiniciar demonio</translation>
+    </message>
+    <message>
+        <source>Quit tray icon</source>
+        <translation>Salir del icono de bandeja</translation>
+    </message>
+    <message>
+        <source>Daemon: running</source>
+        <translation>Demonio: en ejecución</translation>
+    </message>
+    <message>
+        <source>Daemon: stopped</source>
+        <translation>Demonio: detenido</translation>
+    </message>
+    <message>
+        <source>Stop daemon</source>
+        <translation>Detener demonio</translation>
+    </message>
+    <message>
+        <source>Start daemon</source>
+        <translation>Iniciar demonio</translation>
+    </message>
+    <message>
+        <source>Still running in the system tray. The daemon keeps working without it.</source>
+        <translation>Sigue ejecutándose en la bandeja del sistema. El demonio funciona también sin el programa.</translation>
     </message>
 </context>
 <context>

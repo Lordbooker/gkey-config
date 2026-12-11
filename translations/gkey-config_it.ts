@@ -643,32 +643,8 @@
         <translation>Avvia demone</translation>
     </message>
     <message>
-        <source>Daemon: running</source>
-        <translation>Demone: attivo</translation>
-    </message>
-    <message>
-        <source>Daemon: stopped</source>
-        <translation>Demone: fermato</translation>
-    </message>
-    <message>
-        <source>Stop daemon</source>
-        <translation>Ferma demone</translation>
-    </message>
-    <message>
         <source>systemctl --user %1 gkeyd failed: %2</source>
         <translation>systemctl --user %1 gkeyd non riuscito: %2</translation>
-    </message>
-    <message>
-        <source>Open configuration</source>
-        <translation>Apri configurazione</translation>
-    </message>
-    <message>
-        <source>Quit tray icon</source>
-        <translation>Chiudi icona di notifica</translation>
-    </message>
-    <message>
-        <source>Still running in the system tray. The daemon keeps working without it.</source>
-        <translation>Continua a funzionare nell’area di notifica. Il demone funziona anche senza il programma.</translation>
     </message>
     <message>
         <source>Allow LED control...</source>
@@ -775,22 +751,6 @@
     <message>
         <source>The stick directions are only used in the stick mode &quot;Keys (four directions)&quot;.</source>
         <translation>Le direzioni dello stick si usano solo nella modalità «Tasti (quattro direzioni)».</translation>
-    </message>
-    <message>
-        <source>Tray icon</source>
-        <translation>Icona di notifica</translation>
-    </message>
-    <message>
-        <source>In colour</source>
-        <translation>A colori</translation>
-    </message>
-    <message>
-        <source>One colour, light (for dark panels)</source>
-        <translation>Monocromatica chiara (per pannelli scuri)</translation>
-    </message>
-    <message>
-        <source>One colour, dark (for light panels)</source>
-        <translation>Monocromatica scura (per pannelli chiari)</translation>
     </message>
     <message>
         <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
@@ -1028,6 +988,61 @@
     <message>
         <source>The stick scrolls vertically and horizontally.</source>
         <translation>Lo stick scorre in verticale e in orizzontale.</translation>
+    </message>
+</context>
+<context>
+    <name>TrayController</name>
+    <message>
+        <source>Tray icon</source>
+        <translation>Icona di notifica</translation>
+    </message>
+    <message>
+        <source>In colour</source>
+        <translation>A colori</translation>
+    </message>
+    <message>
+        <source>One colour, light (for dark panels)</source>
+        <translation>Monocromatica chiara (per pannelli scuri)</translation>
+    </message>
+    <message>
+        <source>One colour, dark (for light panels)</source>
+        <translation>Monocromatica scura (per pannelli chiari)</translation>
+    </message>
+    <message>
+        <source>G-Key Configuration</source>
+        <translation>Configurazione tasti G</translation>
+    </message>
+    <message>
+        <source>Open configuration</source>
+        <translation>Apri configurazione</translation>
+    </message>
+    <message>
+        <source>Restart daemon</source>
+        <translation>Riavvia demone</translation>
+    </message>
+    <message>
+        <source>Quit tray icon</source>
+        <translation>Chiudi icona di notifica</translation>
+    </message>
+    <message>
+        <source>Daemon: running</source>
+        <translation>Demone: attivo</translation>
+    </message>
+    <message>
+        <source>Daemon: stopped</source>
+        <translation>Demone: fermato</translation>
+    </message>
+    <message>
+        <source>Stop daemon</source>
+        <translation>Ferma demone</translation>
+    </message>
+    <message>
+        <source>Start daemon</source>
+        <translation>Avvia demone</translation>
+    </message>
+    <message>
+        <source>Still running in the system tray. The daemon keeps working without it.</source>
+        <translation>Continua a funzionare nell’area di notifica. Il demone funziona anche senza il programma.</translation>
     </message>
 </context>
 <context>

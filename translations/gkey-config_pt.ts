@@ -643,32 +643,8 @@
         <translation>Iniciar daemon</translation>
     </message>
     <message>
-        <source>Daemon: running</source>
-        <translation>Daemon: em execução</translation>
-    </message>
-    <message>
-        <source>Daemon: stopped</source>
-        <translation>Daemon: parado</translation>
-    </message>
-    <message>
-        <source>Stop daemon</source>
-        <translation>Parar daemon</translation>
-    </message>
-    <message>
         <source>systemctl --user %1 gkeyd failed: %2</source>
         <translation>systemctl --user %1 gkeyd falhou: %2</translation>
-    </message>
-    <message>
-        <source>Open configuration</source>
-        <translation>Abrir configuração</translation>
-    </message>
-    <message>
-        <source>Quit tray icon</source>
-        <translation>Sair do ícone da bandeja</translation>
-    </message>
-    <message>
-        <source>Still running in the system tray. The daemon keeps working without it.</source>
-        <translation>Continua em execução na bandeja do sistema. O daemon funciona também sem o programa.</translation>
     </message>
     <message>
         <source>Allow LED control...</source>
@@ -775,22 +751,6 @@
     <message>
         <source>The stick directions are only used in the stick mode &quot;Keys (four directions)&quot;.</source>
         <translation>As direções do stick só são usadas no modo «Teclas (quatro direções)».</translation>
-    </message>
-    <message>
-        <source>Tray icon</source>
-        <translation>Ícone da bandeja</translation>
-    </message>
-    <message>
-        <source>In colour</source>
-        <translation>Colorido</translation>
-    </message>
-    <message>
-        <source>One colour, light (for dark panels)</source>
-        <translation>Monocromático claro (para painéis escuros)</translation>
-    </message>
-    <message>
-        <source>One colour, dark (for light panels)</source>
-        <translation>Monocromático escuro (para painéis claros)</translation>
     </message>
     <message>
         <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
@@ -1028,6 +988,61 @@
     <message>
         <source>The stick scrolls vertically and horizontally.</source>
         <translation>O stick rola na vertical e na horizontal.</translation>
+    </message>
+</context>
+<context>
+    <name>TrayController</name>
+    <message>
+        <source>Tray icon</source>
+        <translation>Ícone da bandeja</translation>
+    </message>
+    <message>
+        <source>In colour</source>
+        <translation>Colorido</translation>
+    </message>
+    <message>
+        <source>One colour, light (for dark panels)</source>
+        <translation>Monocromático claro (para painéis escuros)</translation>
+    </message>
+    <message>
+        <source>One colour, dark (for light panels)</source>
+        <translation>Monocromático escuro (para painéis claros)</translation>
+    </message>
+    <message>
+        <source>G-Key Configuration</source>
+        <translation>Configuração das teclas G</translation>
+    </message>
+    <message>
+        <source>Open configuration</source>
+        <translation>Abrir configuração</translation>
+    </message>
+    <message>
+        <source>Restart daemon</source>
+        <translation>Reiniciar daemon</translation>
+    </message>
+    <message>
+        <source>Quit tray icon</source>
+        <translation>Sair do ícone da bandeja</translation>
+    </message>
+    <message>
+        <source>Daemon: running</source>
+        <translation>Daemon: em execução</translation>
+    </message>
+    <message>
+        <source>Daemon: stopped</source>
+        <translation>Daemon: parado</translation>
+    </message>
+    <message>
+        <source>Stop daemon</source>
+        <translation>Parar daemon</translation>
+    </message>
+    <message>
+        <source>Start daemon</source>
+        <translation>Iniciar daemon</translation>
+    </message>
+    <message>
+        <source>Still running in the system tray. The daemon keeps working without it.</source>
+        <translation>Continua em execução na bandeja do sistema. O daemon funciona também sem o programa.</translation>
     </message>
 </context>
 <context>

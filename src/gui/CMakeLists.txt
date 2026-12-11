@@ -28,6 +28,8 @@ add_executable(gkey-config
     SessionSetup.h
     StickPage.cpp
     StickPage.h
+    TrayController.cpp
+    TrayController.h
     TrayIcon.cpp
     TrayIcon.h
 )
