@@ -6,6 +6,8 @@ All notable changes to gkey-config are documented in this file. The format follo
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-12
+
 ### Added
 
 - LCD system page: NVIDIA GPUs (load, temperature, VRAM). With an AMD and an NVIDIA GPU the one
@@ -17,6 +19,11 @@ All notable changes to gkey-config are documented in this file. The format follo
   kernel has put to sleep is not woken (the page *NVIDIA GPU* says so). On laptops whose GPU has
   runtime power management, NVML is closed when the page *NVIDIA GPU* is left, so that the GPU
   can sleep. Still untested on real NVIDIA hardware.
+- Configuration tool: the profile actions, the tray icon and the *Settings* menu are separate
+  classes; the main window is about a third shorter. After each action of the menu *Manage* the
+  window reads the profile directory again.
+- CI: Dependabot updates CodeQL *init* and *analyze* together, so their versions can no longer
+  differ, and CodeQL trusts the checkout inside its container.
 
 ## [1.9.0] - 2026-11-20
 
@@ -275,7 +282,8 @@ First release.
 - Translations: English, German, French, Italian, Spanish, Portuguese.
 - Packages for Ubuntu 26.04 and Fedora 44, AUR package `gkey-config`.
 
-[Unreleased]: https://github.com/Lordbooker/gkey-config/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/Lordbooker/gkey-config/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/Lordbooker/gkey-config/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/Lordbooker/gkey-config/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/Lordbooker/gkey-config/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/Lordbooker/gkey-config/compare/v1.7.1...v1.8.0
