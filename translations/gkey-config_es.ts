@@ -535,22 +535,6 @@
         <translation>Gestionar</translation>
     </message>
     <message>
-        <source>New...</source>
-        <translation>Nuevo…</translation>
-    </message>
-    <message>
-        <source>Duplicate...</source>
-        <translation>Duplicar…</translation>
-    </message>
-    <message>
-        <source>Rename...</source>
-        <translation>Renombrar…</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Eliminar</translation>
-    </message>
-    <message>
         <source> Layer: </source>
         <translation> Capa: </translation>
     </message>
@@ -623,50 +607,6 @@
         <translation>Guardado</translation>
     </message>
     <message>
-        <source>New profile</source>
-        <translation>Nuevo perfil</translation>
-    </message>
-    <message>
-        <source>Name:</source>
-        <translation>Nombre:</translation>
-    </message>
-    <message>
-        <source>A profile &quot;%1&quot; already exists.</source>
-        <translation>Ya existe un perfil «%1».</translation>
-    </message>
-    <message>
-        <source>Duplicate profile</source>
-        <translation>Duplicar perfil</translation>
-    </message>
-    <message>
-        <source>Name of the copy:</source>
-        <translation>Nombre de la copia:</translation>
-    </message>
-    <message>
-        <source>%1 (copy)</source>
-        <translation>%1 (copia)</translation>
-    </message>
-    <message>
-        <source>Rename profile</source>
-        <translation>Renombrar perfil</translation>
-    </message>
-    <message>
-        <source>New name:</source>
-        <translation>Nuevo nombre:</translation>
-    </message>
-    <message>
-        <source>Delete profile</source>
-        <translation>Eliminar perfil</translation>
-    </message>
-    <message>
-        <source>The last profile cannot be deleted.</source>
-        <translation>El último perfil no se puede eliminar.</translation>
-    </message>
-    <message>
-        <source>Delete the profile &quot;%1&quot;?</source>
-        <translation>¿Eliminar el perfil «%1»?</translation>
-    </message>
-    <message>
         <source>Stick directions of layer M%1 bound to W, A, S, D</source>
         <translation>Direcciones del stick de la capa M%1 asignadas a W, A, S, D</translation>
     </message>
@@ -703,52 +643,8 @@
         <translation>Iniciar demonio</translation>
     </message>
     <message>
-        <source>Daemon: running</source>
-        <translation>Demonio: en ejecución</translation>
-    </message>
-    <message>
-        <source>Daemon: stopped</source>
-        <translation>Demonio: detenido</translation>
-    </message>
-    <message>
-        <source>Stop daemon</source>
-        <translation>Detener demonio</translation>
-    </message>
-    <message>
         <source>systemctl --user %1 gkeyd failed: %2</source>
         <translation>systemctl --user %1 gkeyd falló: %2</translation>
-    </message>
-    <message>
-        <source>Open configuration</source>
-        <translation>Abrir configuración</translation>
-    </message>
-    <message>
-        <source>Quit tray icon</source>
-        <translation>Salir del icono de bandeja</translation>
-    </message>
-    <message>
-        <source>Still running in the system tray. The daemon keeps working without it.</source>
-        <translation>Sigue ejecutándose en la bandeja del sistema. El demonio funciona también sin el programa.</translation>
-    </message>
-    <message>
-        <source>Allow LED control...</source>
-        <translation>Permitir el control de los LED…</translation>
-    </message>
-    <message>
-        <source>&amp;Settings</source>
-        <translation>&amp;Configuración</translation>
-    </message>
-    <message>
-        <source>Start the daemon at login</source>
-        <translation>Iniciar el demonio al iniciar sesión</translation>
-    </message>
-    <message>
-        <source>Show the tray icon at login</source>
-        <translation>Mostrar el icono de bandeja al iniciar sesión</translation>
-    </message>
-    <message>
-        <source>Tray icon at login</source>
-        <translation>Icono de bandeja al iniciar sesión</translation>
     </message>
     <message>
         <source>LED control (backlight colour, M1-M3 lights) needs membership in the group &quot;gkey&quot;. The button adds your user; the system asks for the administrator password.</source>
@@ -761,42 +657,6 @@
     <message>
         <source>The daemon may not change the LEDs although your user is in the group &quot;gkey&quot;. Replug the device; if that does not help, log out completely and back in.</source>
         <translation>El demonio no puede cambiar los LED aunque su usuario está en el grupo «gkey». Reconecte el dispositivo; si no basta, cierre la sesión por completo y vuelva a iniciarla.</translation>
-    </message>
-    <message>
-        <source>LED control</source>
-        <translation>Control de los LED</translation>
-    </message>
-    <message>
-        <source>Your user was added to the group &quot;gkey&quot;. Log out completely and back in (or restart the computer) so that the change takes effect.</source>
-        <translation>Su usuario se ha añadido al grupo «gkey». Cierre la sesión por completo y vuelva a iniciarla (o reinicie el equipo) para que el cambio surta efecto.</translation>
-    </message>
-    <message>
-        <source>The systemd user unit gkeyd.service is not installed.</source>
-        <translation>La unidad de usuario de systemd gkeyd.service no está instalada.</translation>
-    </message>
-    <message>
-        <source>Set up gkey-config</source>
-        <translation>Configurar gkey-config</translation>
-    </message>
-    <message>
-        <source>Recommended for everyday use (can be changed later in the Settings menu):</source>
-        <translation>Recomendado para el uso diario (se puede cambiar más tarde en el menú «Configuración»):</translation>
-    </message>
-    <message>
-        <source>Start the daemon gkeyd at every login</source>
-        <translation>Iniciar el demonio gkeyd en cada inicio de sesión</translation>
-    </message>
-    <message>
-        <source>Allow LED control (group &quot;gkey&quot;; asks for the administrator password)</source>
-        <translation>Permitir el control de los LED (grupo «gkey»; pide la contraseña de administrador)</translation>
-    </message>
-    <message>
-        <source>Set up</source>
-        <translation>Configurar</translation>
-    </message>
-    <message>
-        <source>Later</source>
-        <translation>Más tarde</translation>
     </message>
     <message>
         <source>%1 is plugged in, but the kernel %2 is too old: Linux %3 or newer is needed.</source>
@@ -837,20 +697,23 @@
         <translation>Las direcciones del stick solo se usan en el modo «Teclas (cuatro direcciones)».</translation>
     </message>
     <message>
-        <source>Tray icon</source>
-        <translation>Icono de la bandeja</translation>
+        <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
+        <translation>Macro «%1» renombrada a «%2»; asignaciones de teclas actualizadas: %3</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileActions</name>
+    <message>
+        <source>New...</source>
+        <translation>Nuevo…</translation>
     </message>
     <message>
-        <source>In colour</source>
-        <translation>En color</translation>
+        <source>Duplicate...</source>
+        <translation>Duplicar…</translation>
     </message>
     <message>
-        <source>One colour, light (for dark panels)</source>
-        <translation>Monocromo claro (para paneles oscuros)</translation>
-    </message>
-    <message>
-        <source>One colour, dark (for light panels)</source>
-        <translation>Monocromo oscuro (para paneles claros)</translation>
+        <source>Rename...</source>
+        <translation>Renombrar…</translation>
     </message>
     <message>
         <source>Export...</source>
@@ -859,6 +722,46 @@
     <message>
         <source>Import...</source>
         <translation>Importar…</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>Save profile</source>
+        <translation>Guardar perfil</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Nuevo perfil</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nombre:</translation>
+    </message>
+    <message>
+        <source>A profile &quot;%1&quot; already exists.</source>
+        <translation>Ya existe un perfil «%1».</translation>
+    </message>
+    <message>
+        <source>Duplicate profile</source>
+        <translation>Duplicar perfil</translation>
+    </message>
+    <message>
+        <source>Name of the copy:</source>
+        <translation>Nombre de la copia:</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1 (copia)</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Renombrar perfil</translation>
+    </message>
+    <message>
+        <source>New name:</source>
+        <translation>Nuevo nombre:</translation>
     </message>
     <message>
         <source>Export profile</source>
@@ -917,8 +820,16 @@
         <translation>Asignaciones que este dispositivo no puede usar (conservadas, pero inactivas): %1</translation>
     </message>
     <message>
-        <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
-        <translation>Macro «%1» renombrada a «%2»; asignaciones de teclas actualizadas: %3</translation>
+        <source>Delete profile</source>
+        <translation>Eliminar perfil</translation>
+    </message>
+    <message>
+        <source>The last profile cannot be deleted.</source>
+        <translation>El último perfil no se puede eliminar.</translation>
+    </message>
+    <message>
+        <source>Delete the profile &quot;%1&quot;?</source>
+        <translation>¿Eliminar el perfil «%1»?</translation>
     </message>
 </context>
 <context>
@@ -942,6 +853,65 @@
     <message>
         <source>pkexec could not be started. Run in a terminal: %1</source>
         <translation>No se pudo iniciar pkexec. Ejecute en una terminal: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsMenu</name>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Configuración</translation>
+    </message>
+    <message>
+        <source>Start the daemon at login</source>
+        <translation>Iniciar el demonio al iniciar sesión</translation>
+    </message>
+    <message>
+        <source>Show the tray icon at login</source>
+        <translation>Mostrar el icono de bandeja al iniciar sesión</translation>
+    </message>
+    <message>
+        <source>Tray icon at login</source>
+        <translation>Icono de bandeja al iniciar sesión</translation>
+    </message>
+    <message>
+        <source>Allow LED control...</source>
+        <translation>Permitir el control de los LED…</translation>
+    </message>
+    <message>
+        <source>LED control</source>
+        <translation>Control de los LED</translation>
+    </message>
+    <message>
+        <source>Your user was added to the group &quot;gkey&quot;. Log out completely and back in (or restart the computer) so that the change takes effect.</source>
+        <translation>Su usuario se ha añadido al grupo «gkey». Cierre la sesión por completo y vuelva a iniciarla (o reinicie el equipo) para que el cambio surta efecto.</translation>
+    </message>
+    <message>
+        <source>The systemd user unit gkeyd.service is not installed.</source>
+        <translation>La unidad de usuario de systemd gkeyd.service no está instalada.</translation>
+    </message>
+    <message>
+        <source>Set up gkey-config</source>
+        <translation>Configurar gkey-config</translation>
+    </message>
+    <message>
+        <source>Recommended for everyday use (can be changed later in the Settings menu):</source>
+        <translation>Recomendado para el uso diario (se puede cambiar más tarde en el menú «Configuración»):</translation>
+    </message>
+    <message>
+        <source>Start the daemon gkeyd at every login</source>
+        <translation>Iniciar el demonio gkeyd en cada inicio de sesión</translation>
+    </message>
+    <message>
+        <source>Allow LED control (group &quot;gkey&quot;; asks for the administrator password)</source>
+        <translation>Permitir el control de los LED (grupo «gkey»; pide la contraseña de administrador)</translation>
+    </message>
+    <message>
+        <source>Set up</source>
+        <translation>Configurar</translation>
+    </message>
+    <message>
+        <source>Later</source>
+        <translation>Más tarde</translation>
     </message>
 </context>
 <context>
@@ -1021,6 +991,61 @@
     <message>
         <source>The stick scrolls vertically and horizontally.</source>
         <translation>El stick desplaza en vertical y en horizontal.</translation>
+    </message>
+</context>
+<context>
+    <name>TrayController</name>
+    <message>
+        <source>Tray icon</source>
+        <translation>Icono de la bandeja</translation>
+    </message>
+    <message>
+        <source>In colour</source>
+        <translation>En color</translation>
+    </message>
+    <message>
+        <source>One colour, light (for dark panels)</source>
+        <translation>Monocromo claro (para paneles oscuros)</translation>
+    </message>
+    <message>
+        <source>One colour, dark (for light panels)</source>
+        <translation>Monocromo oscuro (para paneles claros)</translation>
+    </message>
+    <message>
+        <source>G-Key Configuration</source>
+        <translation>Configuración de teclas G</translation>
+    </message>
+    <message>
+        <source>Open configuration</source>
+        <translation>Abrir configuración</translation>
+    </message>
+    <message>
+        <source>Restart daemon</source>
+        <translation>Reiniciar demonio</translation>
+    </message>
+    <message>
+        <source>Quit tray icon</source>
+        <translation>Salir del icono de bandeja</translation>
+    </message>
+    <message>
+        <source>Daemon: running</source>
+        <translation>Demonio: en ejecución</translation>
+    </message>
+    <message>
+        <source>Daemon: stopped</source>
+        <translation>Demonio: detenido</translation>
+    </message>
+    <message>
+        <source>Stop daemon</source>
+        <translation>Detener demonio</translation>
+    </message>
+    <message>
+        <source>Start daemon</source>
+        <translation>Iniciar demonio</translation>
+    </message>
+    <message>
+        <source>Still running in the system tray. The daemon keeps working without it.</source>
+        <translation>Sigue ejecutándose en la bandeja del sistema. El demonio funciona también sin el programa.</translation>
     </message>
 </context>
 <context>

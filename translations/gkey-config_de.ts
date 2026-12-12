@@ -535,22 +535,6 @@
         <translation>Verwalten</translation>
     </message>
     <message>
-        <source>New...</source>
-        <translation>Neu …</translation>
-    </message>
-    <message>
-        <source>Duplicate...</source>
-        <translation>Duplizieren …</translation>
-    </message>
-    <message>
-        <source>Rename...</source>
-        <translation>Umbenennen …</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Löschen</translation>
-    </message>
-    <message>
         <source> Layer: </source>
         <translation> Ebene: </translation>
     </message>
@@ -615,50 +599,6 @@
         <translation>Gespeichert</translation>
     </message>
     <message>
-        <source>New profile</source>
-        <translation>Neues Profil</translation>
-    </message>
-    <message>
-        <source>Name:</source>
-        <translation>Name:</translation>
-    </message>
-    <message>
-        <source>A profile &quot;%1&quot; already exists.</source>
-        <translation>Ein Profil „%1“ existiert bereits.</translation>
-    </message>
-    <message>
-        <source>Duplicate profile</source>
-        <translation>Profil duplizieren</translation>
-    </message>
-    <message>
-        <source>Name of the copy:</source>
-        <translation>Name der Kopie:</translation>
-    </message>
-    <message>
-        <source>%1 (copy)</source>
-        <translation>%1 (Kopie)</translation>
-    </message>
-    <message>
-        <source>Rename profile</source>
-        <translation>Profil umbenennen</translation>
-    </message>
-    <message>
-        <source>New name:</source>
-        <translation>Neuer Name:</translation>
-    </message>
-    <message>
-        <source>Delete profile</source>
-        <translation>Profil löschen</translation>
-    </message>
-    <message>
-        <source>The last profile cannot be deleted.</source>
-        <translation>Das letzte Profil kann nicht gelöscht werden.</translation>
-    </message>
-    <message>
-        <source>Delete the profile &quot;%1&quot;?</source>
-        <translation>Das Profil „%1“ löschen?</translation>
-    </message>
-    <message>
         <source>The daemon gkeyd is not running: changes are saved but not active.</source>
         <translation>Der Daemon gkeyd läuft nicht: Änderungen werden gespeichert, sind aber nicht aktiv.</translation>
     </message>
@@ -683,32 +623,8 @@
         <translation>Daemon starten</translation>
     </message>
     <message>
-        <source>Daemon: running</source>
-        <translation>Daemon: läuft</translation>
-    </message>
-    <message>
-        <source>Daemon: stopped</source>
-        <translation>Daemon: gestoppt</translation>
-    </message>
-    <message>
-        <source>Stop daemon</source>
-        <translation>Daemon stoppen</translation>
-    </message>
-    <message>
         <source>systemctl --user %1 gkeyd failed: %2</source>
         <translation>systemctl --user %1 gkeyd fehlgeschlagen: %2</translation>
-    </message>
-    <message>
-        <source>Open configuration</source>
-        <translation>Konfiguration öffnen</translation>
-    </message>
-    <message>
-        <source>Quit tray icon</source>
-        <translation>Tray-Symbol beenden</translation>
-    </message>
-    <message>
-        <source>Still running in the system tray. The daemon keeps working without it.</source>
-        <translation>Läuft im Hintergrund weiter (Symbol in der Systemleiste). Der Daemon arbeitet auch ohne das Programm.</translation>
     </message>
     <message>
         <source>Stick</source>
@@ -731,26 +647,6 @@
         <translation>Die Ruhelage konnte nicht gemessen werden (Gerät verbunden?)</translation>
     </message>
     <message>
-        <source>Allow LED control...</source>
-        <translation>LED-Steuerung erlauben …</translation>
-    </message>
-    <message>
-        <source>&amp;Settings</source>
-        <translation>&amp;Einstellungen</translation>
-    </message>
-    <message>
-        <source>Start the daemon at login</source>
-        <translation>Daemon beim Anmelden starten</translation>
-    </message>
-    <message>
-        <source>Show the tray icon at login</source>
-        <translation>Tray-Symbol beim Anmelden anzeigen</translation>
-    </message>
-    <message>
-        <source>Tray icon at login</source>
-        <translation>Tray-Symbol beim Anmelden</translation>
-    </message>
-    <message>
         <source>LED control (backlight colour, M1-M3 lights) needs membership in the group &quot;gkey&quot;. The button adds your user; the system asks for the administrator password.</source>
         <translation>Die LED-Steuerung (Farbe der Beleuchtung, Lampen M1–M3) braucht die Mitgliedschaft in der Gruppe „gkey“. Der Knopf fügt deinen Benutzer hinzu; das System fragt dabei nach dem Administrator-Passwort.</translation>
     </message>
@@ -761,42 +657,6 @@
     <message>
         <source>The daemon may not change the LEDs although your user is in the group &quot;gkey&quot;. Replug the device; if that does not help, log out completely and back in.</source>
         <translation>Der Daemon darf die LEDs nicht ändern, obwohl dein Benutzer in der Gruppe „gkey“ ist. Stecke das Gerät neu ein; hilft das nicht, melde dich vollständig ab und wieder an.</translation>
-    </message>
-    <message>
-        <source>LED control</source>
-        <translation>LED-Steuerung</translation>
-    </message>
-    <message>
-        <source>Your user was added to the group &quot;gkey&quot;. Log out completely and back in (or restart the computer) so that the change takes effect.</source>
-        <translation>Dein Benutzer wurde der Gruppe „gkey“ hinzugefügt. Melde dich vollständig ab und wieder an (oder starte den Rechner neu), damit die Änderung wirkt.</translation>
-    </message>
-    <message>
-        <source>The systemd user unit gkeyd.service is not installed.</source>
-        <translation>Die systemd-Benutzereinheit gkeyd.service ist nicht installiert.</translation>
-    </message>
-    <message>
-        <source>Set up gkey-config</source>
-        <translation>gkey-config einrichten</translation>
-    </message>
-    <message>
-        <source>Recommended for everyday use (can be changed later in the Settings menu):</source>
-        <translation>Empfohlen für den Alltag (später im Menü „Einstellungen“ änderbar):</translation>
-    </message>
-    <message>
-        <source>Start the daemon gkeyd at every login</source>
-        <translation>Daemon gkeyd bei jeder Anmeldung starten</translation>
-    </message>
-    <message>
-        <source>Allow LED control (group &quot;gkey&quot;; asks for the administrator password)</source>
-        <translation>LED-Steuerung erlauben (Gruppe „gkey“; fragt nach dem Administrator-Passwort)</translation>
-    </message>
-    <message>
-        <source>Set up</source>
-        <translation>Einrichten</translation>
-    </message>
-    <message>
-        <source>Later</source>
-        <translation>Später</translation>
     </message>
     <message>
         <source>%1 is plugged in, but the kernel %2 is too old: Linux %3 or newer is needed.</source>
@@ -837,20 +697,23 @@
         <translation>Die Stick-Richtungen werden nur im Stick-Modus „Tasten (vier Richtungen)“ verwendet.</translation>
     </message>
     <message>
-        <source>Tray icon</source>
-        <translation>Tray-Symbol</translation>
+        <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
+        <translation>Makro „%1“ in „%2“ umbenannt; angepasste Tastenbelegungen: %3</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileActions</name>
+    <message>
+        <source>New...</source>
+        <translation>Neu …</translation>
     </message>
     <message>
-        <source>In colour</source>
-        <translation>Farbig</translation>
+        <source>Duplicate...</source>
+        <translation>Duplizieren …</translation>
     </message>
     <message>
-        <source>One colour, light (for dark panels)</source>
-        <translation>Einfarbig hell (für dunkle Leisten)</translation>
-    </message>
-    <message>
-        <source>One colour, dark (for light panels)</source>
-        <translation>Einfarbig dunkel (für helle Leisten)</translation>
+        <source>Rename...</source>
+        <translation>Umbenennen …</translation>
     </message>
     <message>
         <source>Export...</source>
@@ -859,6 +722,46 @@
     <message>
         <source>Import...</source>
         <translation>Importieren …</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Löschen</translation>
+    </message>
+    <message>
+        <source>Save profile</source>
+        <translation>Profil speichern</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Neues Profil</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>A profile &quot;%1&quot; already exists.</source>
+        <translation>Ein Profil „%1“ existiert bereits.</translation>
+    </message>
+    <message>
+        <source>Duplicate profile</source>
+        <translation>Profil duplizieren</translation>
+    </message>
+    <message>
+        <source>Name of the copy:</source>
+        <translation>Name der Kopie:</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1 (Kopie)</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Profil umbenennen</translation>
+    </message>
+    <message>
+        <source>New name:</source>
+        <translation>Neuer Name:</translation>
     </message>
     <message>
         <source>Export profile</source>
@@ -917,8 +820,16 @@
         <translation>Belegungen, die dieses Gerät nicht nutzen kann (behalten, aber inaktiv): %1</translation>
     </message>
     <message>
-        <source>Macro &quot;%1&quot; renamed to &quot;%2&quot;; key bindings updated: %3</source>
-        <translation>Makro „%1“ in „%2“ umbenannt; angepasste Tastenbelegungen: %3</translation>
+        <source>Delete profile</source>
+        <translation>Profil löschen</translation>
+    </message>
+    <message>
+        <source>The last profile cannot be deleted.</source>
+        <translation>Das letzte Profil kann nicht gelöscht werden.</translation>
+    </message>
+    <message>
+        <source>Delete the profile &quot;%1&quot;?</source>
+        <translation>Das Profil „%1“ löschen?</translation>
     </message>
 </context>
 <context>
@@ -942,6 +853,65 @@
     <message>
         <source>pkexec could not be started. Run in a terminal: %1</source>
         <translation>pkexec konnte nicht gestartet werden. Führe in einem Terminal aus: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsMenu</name>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Einstellungen</translation>
+    </message>
+    <message>
+        <source>Start the daemon at login</source>
+        <translation>Daemon beim Anmelden starten</translation>
+    </message>
+    <message>
+        <source>Show the tray icon at login</source>
+        <translation>Tray-Symbol beim Anmelden anzeigen</translation>
+    </message>
+    <message>
+        <source>Tray icon at login</source>
+        <translation>Tray-Symbol beim Anmelden</translation>
+    </message>
+    <message>
+        <source>Allow LED control...</source>
+        <translation>LED-Steuerung erlauben …</translation>
+    </message>
+    <message>
+        <source>LED control</source>
+        <translation>LED-Steuerung</translation>
+    </message>
+    <message>
+        <source>Your user was added to the group &quot;gkey&quot;. Log out completely and back in (or restart the computer) so that the change takes effect.</source>
+        <translation>Dein Benutzer wurde der Gruppe „gkey“ hinzugefügt. Melde dich vollständig ab und wieder an (oder starte den Rechner neu), damit die Änderung wirkt.</translation>
+    </message>
+    <message>
+        <source>The systemd user unit gkeyd.service is not installed.</source>
+        <translation>Die systemd-Benutzereinheit gkeyd.service ist nicht installiert.</translation>
+    </message>
+    <message>
+        <source>Set up gkey-config</source>
+        <translation>gkey-config einrichten</translation>
+    </message>
+    <message>
+        <source>Recommended for everyday use (can be changed later in the Settings menu):</source>
+        <translation>Empfohlen für den Alltag (später im Menü „Einstellungen“ änderbar):</translation>
+    </message>
+    <message>
+        <source>Start the daemon gkeyd at every login</source>
+        <translation>Daemon gkeyd bei jeder Anmeldung starten</translation>
+    </message>
+    <message>
+        <source>Allow LED control (group &quot;gkey&quot;; asks for the administrator password)</source>
+        <translation>LED-Steuerung erlauben (Gruppe „gkey“; fragt nach dem Administrator-Passwort)</translation>
+    </message>
+    <message>
+        <source>Set up</source>
+        <translation>Einrichten</translation>
+    </message>
+    <message>
+        <source>Later</source>
+        <translation>Später</translation>
     </message>
 </context>
 <context>
@@ -1021,6 +991,61 @@
     <message>
         <source>The stick scrolls vertically and horizontally.</source>
         <translation>Der Stick scrollt senkrecht und waagerecht.</translation>
+    </message>
+</context>
+<context>
+    <name>TrayController</name>
+    <message>
+        <source>Tray icon</source>
+        <translation>Tray-Symbol</translation>
+    </message>
+    <message>
+        <source>In colour</source>
+        <translation>Farbig</translation>
+    </message>
+    <message>
+        <source>One colour, light (for dark panels)</source>
+        <translation>Einfarbig hell (für dunkle Leisten)</translation>
+    </message>
+    <message>
+        <source>One colour, dark (for light panels)</source>
+        <translation>Einfarbig dunkel (für helle Leisten)</translation>
+    </message>
+    <message>
+        <source>G-Key Configuration</source>
+        <translation>G-Tasten-Konfiguration</translation>
+    </message>
+    <message>
+        <source>Open configuration</source>
+        <translation>Konfiguration öffnen</translation>
+    </message>
+    <message>
+        <source>Restart daemon</source>
+        <translation>Daemon neu starten</translation>
+    </message>
+    <message>
+        <source>Quit tray icon</source>
+        <translation>Tray-Symbol beenden</translation>
+    </message>
+    <message>
+        <source>Daemon: running</source>
+        <translation>Daemon: läuft</translation>
+    </message>
+    <message>
+        <source>Daemon: stopped</source>
+        <translation>Daemon: gestoppt</translation>
+    </message>
+    <message>
+        <source>Stop daemon</source>
+        <translation>Daemon stoppen</translation>
+    </message>
+    <message>
+        <source>Start daemon</source>
+        <translation>Daemon starten</translation>
+    </message>
+    <message>
+        <source>Still running in the system tray. The daemon keeps working without it.</source>
+        <translation>Läuft im Hintergrund weiter (Symbol in der Systemleiste). Der Daemon arbeitet auch ohne das Programm.</translation>
     </message>
 </context>
 <context>

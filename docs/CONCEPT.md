@@ -338,9 +338,10 @@ Runtime state that is not configuration (active profile and mode per model) live
   inactive until the key is bound again in the GUI) *(fixed after 1.2.0; before, saving from the
   GUI dropped them)*.
 
-### 5.4 Import from linux-g13-driver
+### 5.4 Import from linux-g13-driver *(dropped 2026-11-22)*
 
-The GUI offers a one-time import of `~/.config/g13/bindings-0..3.properties` and
+Not planned any more: profiles are set up anew in the GUI, or taken over as files (export and
+import since 1.9.0). The original idea: the GUI offers a one-time import of `~/.config/g13/bindings-0..3.properties` and
 `macro-*.properties` into G13 profiles (L1–L4 profile → one profile each, bindings → mode M1).
 The old file keys `G0`…`G39` are bit positions and are translated with the table from the
 linux-g13-driver README.
@@ -472,8 +473,11 @@ buttons are left to the system as well.
   previous refresh), `/proc/meminfo` (used = total − available), hwmon `k10temp`/`zenpower`
   (`Tctl`/`Tdie`) or `coretemp` (`Package id 0`) for the CPU temperature, and for AMD GPUs
   (`amdgpu`) `gpu_busy_percent`, `mem_info_vram_used/total` and the hwmon temperature `edge` of
-  the card with the most VRAM. Intel GPUs have no load value in sysfs; NVIDIA is not supported
-  yet. The values are read once per second, only while the page is shown. The font got a degree
+  the card with the most VRAM. NVIDIA GPUs *(1.10.0)*: load, GPU temperature and VRAM through
+  NVML (`NvidiaStats::systemSample()`, see the page nvidia); with AMD and NVIDIA in one system the
+  GPU with more VRAM is shown (`SystemStats::largerGpu()`, AMD on a tie). Not on devices with
+  runtime power management (hybrid laptops), see below. Intel GPUs have no load value in sysfs.
+  The values are read once per second, only while the page is shown. The font got a degree
   sign (code 127).
 * Hardware pages *(added after 1.3.0, decided 2026-10-24)*, redrawn once per second while shown:
   * cpu: load and all CPU temperatures in the top row (hwmon `k10temp`/`zenpower`/`coretemp`;
@@ -494,7 +498,14 @@ buttons are left to the system as well.
   * nvidia: the first NVIDIA GPU through NVML (`libnvidia-ml.so.1`, loaded at runtime with
     `QLibrary`, no build or package dependency): load, graphics and memory clock, GPU temperature
     (NVML has no hotspot or memory temperature for consumer cards), VRAM, power and fan (percent).
-    Untested on hardware.
+    Untested on hardware. NVML is only touched when sysfs shows an NVIDIA graphics device
+    (`/sys/bus/pci/devices/*`, vendor `0x10de`, class `0x03xxxx`, the first by PCI address)
+    *(1.10.0)*: without one the library is not loaded. A device that the kernel has put to sleep
+    (`power/runtime_status` `suspended`/`suspending`) is not woken; the page says "NVIDIA GPU
+    asleep". Whether an open NVML connection keeps such a GPU from sleeping is not known (no
+    hardware to try), so on devices with runtime power management (`power/control` = `auto`) the
+    system page does not use NVML, and leaving the page nvidia closes NVML (`pageLeft()`). nouveau
+    is not supported (no load values). Tests use a fake NVML library (`tests/fake_nvml.cpp`).
   * Values the driver does not report are shown as "--" or left out; without the GPU the page
     shows the reason (e.g. "no NVIDIA driver (NVML)").
 * A media page is a possible later addition.
@@ -695,7 +706,7 @@ on the device).
 
 Done: 1–5 and 8 (releases 1.0.0–1.1.1). Postponed: 6. Milestone 7: model files for
 G510, G15, G11 and G15 v2 are done in 1.2.0 (untested, see 13.0–13.0c); the import from linux-g13-driver is
-open.
+dropped (see 5.4).
 
 ### 13.0 G510 *(2026-10-22)*
 
@@ -767,17 +778,10 @@ Agreed ideas that are not scheduled yet:
   2026-10-22 (master during the 7.4 merge window). Once merged: model file after the same scheme
   as G510/G15 (untested), `minKernel` = the first release containing it.
 
-* **NVIDIA GPUs on the LCD system page** *(discussed 2026-10-22, postponed)*. Since 2026-10-24
-  NVML is read by `NvidiaStats` for the page `nvidia` (7.2); still open for the system page:
-  * same rows as for AMD (GPU load, GPU temperature, VRAM used/total); with AMD and NVIDIA in one
-    system the GPU with the most VRAM wins;
-  * hybrid laptops: if the NVIDIA PCI device is runtime-suspended
-    (`/sys/bus/pci/devices/…/power/runtime_status`), NVML is not touched so the GPU is not woken;
-    the row shows "--%";
-  * nouveau is not supported (no load values);
-    (this also applies to the page `nvidia`, which reads NVML every second while shown);
-  * tests with a fake NVML library (so far only the case without the library is tested); real
-    hardware not available, so marked untested until someone reports back.
+* **NVIDIA GPUs on the LCD system page** *(done in 1.10.0, see 7.2)*: system page, sleeping GPUs
+  and tests with a fake NVML. Still untested on real hardware; open: whether an open NVML
+  connection keeps a GPU with runtime power management awake (if not, the system page could use
+  NVML there too).
 
 ---
 

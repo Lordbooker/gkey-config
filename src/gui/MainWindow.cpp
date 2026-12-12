@@ -13,30 +13,24 @@
 #include "LcdPage.h"
 #include "MacroEditor.h"
 #include "MacroStore.h"
+#include "ProfileActions.h"
 #include "ProfileStore.h"
-#include "ProfileTransfer.h"
 #include "SessionSetup.h"
 #include "Settings.h"
+#include "SettingsMenu.h"
 #include "StickPage.h"
-#include "TrayIcon.h"
+#include "TrayController.h"
 
 #include <QAction>
-#include <QActionGroup>
 #include <QApplication>
 #include <QButtonGroup>
-#include <QCheckBox>
 #include <QCloseEvent>
 #include <QColorDialog>
 #include <QComboBox>
 #include <QDesktopServices>
-#include <QDialog>
-#include <QDialogButtonBox>
 #include <QDir>
-#include <QFile>
-#include <QFileDialog>
 #include <QFormLayout>
 #include <QHBoxLayout>
-#include <QInputDialog>
 #include <QLabel>
 #include <QMenu>
 #include <QMenuBar>
@@ -44,8 +38,6 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QPushButton>
-#include <QSaveFile>
-#include <QSettings>
 #include <QSplitter>
 #include <QStatusBar>
 #include <QTabWidget>
@@ -53,11 +45,8 @@
 #include <QToolBar>
 #include <QToolButton>
 #include <QUrl>
-#include <QVBoxLayout>
 
 #include <linux/input-event-codes.h>
-
-#include <memory>
 
 namespace {
 
@@ -109,7 +98,18 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     m_macros = new MacroStore(ConfigPaths::macroDir(), this);
     m_settings = new Settings(ConfigPaths::settingsFile(), this);
     m_session = new SessionSetup(this);
-    m_firstRunPending = !QSettings().value(QStringLiteral("setup/done"), false).toBool();
+    m_tray = new TrayController(this, appIcon());
+    connect(m_tray, &TrayController::openRequested, this, &MainWindow::showWindow);
+    connect(m_tray, &TrayController::toggleRequested, this, [this] {
+        if (isVisible() && !isMinimized())
+            hide();
+        else
+            showWindow();
+    });
+    connect(m_tray, &TrayController::startStopRequested, this,
+            [this] { runSystemctl(m_client->available() ? QStringLiteral("stop") : QStringLiteral("start")); });
+    connect(m_tray, &TrayController::restartRequested, this, [this] { runSystemctl(QStringLiteral("restart")); });
+    connect(m_tray, &TrayController::quitRequested, this, &MainWindow::quit);
 
     setWindowTitle(tr("G-Key Configuration"));
     setWindowIcon(appIcon());
@@ -144,7 +144,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
             updateDaemonState();
     });
     connect(m_macros, &MacroStore::changed, this, [this] { m_bindingEditor->setMacroNames(m_macros->names()); });
-    connect(m_session, &SessionSetup::daemonAutostartChanged, this, &MainWindow::onDaemonAutostartChanged);
     connect(m_session, &SessionSetup::failed, this,
             [this](const QString &message) { statusBar()->showMessage(message, 8000); });
     connect(m_session, &SessionSetup::ledAccessFinished, this, &MainWindow::onLedAccessFinished);
@@ -196,16 +195,11 @@ void MainWindow::setupUi()
     m_profileMenuButton = new QToolButton(this);
     m_profileMenuButton->setText(tr("Manage"));
     m_profileMenuButton->setPopupMode(QToolButton::InstantPopup);
-    auto *profileMenu = new QMenu(m_profileMenuButton);
-    profileMenu->addAction(tr("New..."), this, &MainWindow::onNewProfile);
-    profileMenu->addAction(tr("Duplicate..."), this, &MainWindow::onDuplicateProfile);
-    profileMenu->addAction(tr("Rename..."), this, &MainWindow::onRenameProfile);
-    profileMenu->addSeparator();
-    profileMenu->addAction(tr("Export..."), this, &MainWindow::onExportProfile);
-    profileMenu->addAction(tr("Import..."), this, &MainWindow::onImportProfile);
-    profileMenu->addSeparator();
-    profileMenu->addAction(tr("Delete"), this, &MainWindow::onDeleteProfile);
-    m_profileMenuButton->setMenu(profileMenu);
+    auto *profileActions = new ProfileActions(
+        this, &m_registry, m_macros, [this] { return ProfileActions::Shown{m_store, m_model.id(), m_profileName}; });
+    connect(profileActions, &ProfileActions::profileChosen, this, &MainWindow::onProfileChosen);
+    connect(profileActions, &ProfileActions::message, statusBar(), &QStatusBar::showMessage);
+    m_profileMenuButton->setMenu(profileActions->createMenu(m_profileMenuButton));
     toolbar->addWidget(m_profileMenuButton);
 
     toolbar->addSeparator();
@@ -313,42 +307,8 @@ void MainWindow::setupUi()
     fileMenu->addAction(tr("Open macro folder"), this, [this] { openFolder(m_macros->directory()); });
     fileMenu->addSeparator();
     fileMenu->addAction(tr("&Quit"), QKeySequence::Quit, this, &MainWindow::quit);
-    QMenu *settingsMenu = menuBar()->addMenu(tr("&Settings"));
-    m_daemonAutostartAction = settingsMenu->addAction(tr("Start the daemon at login"));
-    m_daemonAutostartAction->setCheckable(true);
-    m_daemonAutostartAction->setEnabled(false);
-    connect(m_daemonAutostartAction, &QAction::triggered, m_session, &SessionSetup::setDaemonAutostart);
-    m_trayAutostartAction = settingsMenu->addAction(tr("Show the tray icon at login"));
-    m_trayAutostartAction->setCheckable(true);
-    m_trayAutostartAction->setChecked(m_session->trayAutostart());
-    connect(m_trayAutostartAction, &QAction::triggered, this, [this](bool enabled) {
-        QString error;
-        if (!m_session->setTrayAutostart(enabled, &error))
-            QMessageBox::warning(this, tr("Tray icon at login"), error);
-        m_trayAutostartAction->setChecked(m_session->trayAutostart());
-    });
-    // Panels that show only one-colour icons (e.g. GNOME): a matching variant.
-    m_trayIconMenu = settingsMenu->addMenu(tr("Tray icon"));
-    auto *trayIconGroup = new QActionGroup(this);
-    const TrayIcon::Style current = TrayIcon::styleFromName(QSettings().value(QStringLiteral("tray/icon")).toString());
-    const std::pair<TrayIcon::Style, QString> styles[] = {
-        {TrayIcon::Style::Colour, tr("In colour")},
-        {TrayIcon::Style::Light, tr("One colour, light (for dark panels)")},
-        {TrayIcon::Style::Dark, tr("One colour, dark (for light panels)")},
-    };
-    for (const auto &[style, text] : styles) {
-        QAction *action = m_trayIconMenu->addAction(text);
-        action->setCheckable(true);
-        action->setChecked(style == current);
-        trayIconGroup->addAction(action);
-        connect(action, &QAction::triggered, this, [this, style] {
-            QSettings().setValue(QStringLiteral("tray/icon"), TrayIcon::styleName(style));
-            if (m_tray)
-                m_tray->setIcon(trayIcon());
-        });
-    }
-    settingsMenu->addSeparator();
-    m_ledAccessAction = settingsMenu->addAction(tr("Allow LED control..."), m_session, &SessionSetup::requestLedAccess);
+    m_settingsMenu = new SettingsMenu(this, m_session, m_tray->styleMenu());
+    menuBar()->addMenu(m_settingsMenu->menu());
 
     QMenu *helpMenu = menuBar()->addMenu(tr("&Help"));
     helpMenu->addAction(tr("About"), this, [this] {
@@ -521,209 +481,13 @@ void MainWindow::onBindingChanged(const QString &keyId, const std::optional<Acti
     }
 }
 
-void MainWindow::onNewProfile()
+void MainWindow::onProfileChosen(const QString &modelId, const QString &name)
 {
-    bool ok = false;
-    const QString name =
-        QInputDialog::getText(this, tr("New profile"), tr("Name:"), QLineEdit::Normal, {}, &ok).trimmed();
-    if (!ok || name.isEmpty())
-        return;
-    if (m_store->profile(name)) {
-        QMessageBox::warning(this, tr("New profile"), tr("A profile \"%1\" already exists.").arg(name));
-        return;
-    }
-    Profile profile;
-    profile.setName(name);
-    if (saveProfile(profile)) {
-        m_profileName = name;
-        reloadProfiles();
-        if (m_client->available())
-            m_client->setProfile(m_model.id(), name);
-    }
-}
-
-void MainWindow::onDuplicateProfile()
-{
-    const Profile *current = currentProfile();
-    if (!current)
-        return;
-    bool ok = false;
-    const QString name = QInputDialog::getText(this, tr("Duplicate profile"), tr("Name of the copy:"),
-                                               QLineEdit::Normal, tr("%1 (copy)").arg(current->name()), &ok)
-                             .trimmed();
-    if (!ok || name.isEmpty())
-        return;
-    if (m_store->profile(name)) {
-        QMessageBox::warning(this, tr("Duplicate profile"), tr("A profile \"%1\" already exists.").arg(name));
-        return;
-    }
-    Profile copy = *current;
-    copy.setName(name);
-    if (saveProfile(copy)) {
-        m_profileName = name;
-        reloadProfiles();
-        if (m_client->available())
-            m_client->setProfile(m_model.id(), name);
-    }
-}
-
-// One file with the profile and the macros it plays, to share or back up.
-void MainWindow::onExportProfile()
-{
-    const Profile *current = currentProfile();
-    if (!current)
-        return;
-    QString fileName = current->name();
-    fileName.replace(u'/', u'_');
-    const QString path = QFileDialog::getSaveFileName(
-        this, tr("Export profile"), QDir::home().filePath(fileName + QStringLiteral(".json")), tr("Profiles (*.json)"));
-    if (path.isEmpty())
-        return;
-    QStringList missing;
-    const QByteArray exported = ProfileTransfer::exportProfile(m_model.id(), *current, *m_macros, &missing);
-    QSaveFile file(path);
-    if (!file.open(QIODevice::WriteOnly) || file.write(exported) < 0 || !file.commit()) {
-        QMessageBox::warning(this, tr("Export profile"), QStringLiteral("%1: %2").arg(path, file.errorString()));
-        return;
-    }
-    if (!missing.isEmpty()) {
-        QMessageBox::information(this, tr("Export profile"),
-                                 tr("The profile is exported. These macros it plays do not exist and are not in "
-                                    "the file:\n%1")
-                                     .arg(missing.join(u'\n')));
-    } else {
-        statusBar()->showMessage(tr("Profile exported to %1").arg(path), 6000);
-    }
-}
-
-// Imports an export (or a plain profile file) for the model it belongs to.
-// Nothing existing is overwritten: a taken profile name is asked about, macros
-// whose names are taken by different macros are saved as copies.
-void MainWindow::onImportProfile()
-{
-    const QString path = QFileDialog::getOpenFileName(this, tr("Import profile"), QDir::homePath(),
-                                                      tr("Profiles (*.json);;All files (*)"));
-    if (path.isEmpty())
-        return;
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly)) {
-        QMessageBox::warning(this, tr("Import profile"), QStringLiteral("%1: %2").arg(path, file.errorString()));
-        return;
-    }
-    auto imported = ProfileTransfer::parse(file.read(ProfileTransfer::MaxFileSize + 1), m_model.id());
-    if (!imported) {
-        QMessageBox::warning(this, tr("Import profile"), QStringLiteral("%1: %2").arg(path, imported.error()));
-        return;
-    }
-    const DeviceModel *model = m_registry.findById(imported->modelId);
-    if (!model) {
-        QMessageBox::warning(this, tr("Import profile"),
-                             tr("The profile belongs to the device model \"%1\", which this version does not know.")
-                                 .arg(imported->modelId));
-        return;
-    }
-
-    // The profiles of that model (the shown ones, or those of another model).
-    std::unique_ptr<ProfileStore> otherStore;
-    ProfileStore *store = m_store;
-    if (model->id() != m_model.id() || !store) {
-        otherStore = std::make_unique<ProfileStore>(*model, ConfigPaths::profileDir(model->id()));
-        store = otherStore.get();
-    }
-
-    Profile &profile = imported->profile;
-    QString name = profile.name();
-    while (store->profile(name)) {
-        bool ok = false;
-        const QString suggestion =
-            ProfileTransfer::uniqueName(name, [store](const QString &candidate) { return store->profile(candidate); });
-        name = QInputDialog::getText(this, tr("Import profile"),
-                                     tr("A profile \"%1\" already exists for the %2. Name of the imported profile:")
-                                         .arg(name, model->name()),
-                                     QLineEdit::Normal, suggestion, &ok)
-                   .trimmed();
-        if (!ok || name.isEmpty())
-            return;
-    }
-    profile.setName(name);
-    profile.validateFor(*model);
-
-    const ProfileTransfer::MacroPlan plan = ProfileTransfer::planMacros(imported->macros, *m_macros);
-    QString error;
-    if (!ProfileTransfer::applyMacros(plan, *m_macros, profile, &error) || !store->save(profile, &error)) {
-        QMessageBox::warning(this, tr("Import profile"), error);
-        return;
-    }
-
-    // Show the imported profile (switching to its device if needed).
-    if (model->id() != m_model.id())
-        showModel(model->id());
-    m_store->reload();
+    if (modelId != m_model.id())
+        showModel(modelId);
+    if (m_store)
+        m_store->reload();
     m_profileName = name;
-    reloadProfiles();
-    if (m_client->available())
-        m_client->setProfile(m_model.id(), name);
-
-    QStringList report{tr("Imported the profile \"%1\" for the %2.").arg(name, model->name())};
-    const int added = static_cast<int>(plan.save.size()) - static_cast<int>(plan.renamed.size());
-    if (added > 0)
-        report.append(tr("New macros: %1").arg(added));
-    if (!plan.reused.isEmpty())
-        report.append(
-            tr("Macros that existed already with the same steps: %1").arg(plan.reused.join(QStringLiteral(", "))));
-    if (!plan.renamed.isEmpty()) {
-        QStringList renamed;
-        for (auto it = plan.renamed.constBegin(); it != plan.renamed.constEnd(); ++it)
-            renamed.append(QStringLiteral("%1 → %2").arg(it.key(), it.value()));
-        report.append(
-            tr("Macros whose names were taken by different macros, imported as copies:\n%1").arg(renamed.join(u'\n')));
-    }
-    if (!profile.warnings().isEmpty())
-        report.append(tr("Bindings this device cannot use (kept, but inactive): %1").arg(profile.warnings().size()));
-    QMessageBox::information(this, tr("Import profile"), report.join(QStringLiteral("\n\n")));
-}
-
-void MainWindow::onRenameProfile()
-{
-    const Profile *current = currentProfile();
-    if (!current)
-        return;
-    const QString oldName = current->name();
-    bool ok = false;
-    const QString name =
-        QInputDialog::getText(this, tr("Rename profile"), tr("New name:"), QLineEdit::Normal, oldName, &ok).trimmed();
-    if (!ok || name.isEmpty() || name == oldName)
-        return;
-    QString error;
-    if (!m_store->rename(oldName, name, &error)) {
-        QMessageBox::warning(this, tr("Rename profile"), error);
-        return;
-    }
-    m_profileName = name;
-    reloadProfiles();
-    if (m_client->available())
-        m_client->setProfile(m_model.id(), name);
-}
-
-void MainWindow::onDeleteProfile()
-{
-    const Profile *current = currentProfile();
-    if (!current)
-        return;
-    if (m_store->names().size() <= 1) {
-        QMessageBox::information(this, tr("Delete profile"), tr("The last profile cannot be deleted."));
-        return;
-    }
-    const QString name = current->name();
-    if (QMessageBox::question(this, tr("Delete profile"), tr("Delete the profile \"%1\"?").arg(name)) !=
-        QMessageBox::Yes)
-        return;
-    QString error;
-    if (!m_store->remove(name, &error)) {
-        QMessageBox::warning(this, tr("Delete profile"), error);
-        return;
-    }
-    m_profileName.clear();
     reloadProfiles();
     if (m_client->available())
         m_client->setProfile(m_model.id(), m_profileName);
@@ -808,11 +572,7 @@ void MainWindow::updateDaemonState()
     m_stickPage->setRestPosition(m_client->stickCenter(m_model.id()));
     m_stickPage->setDeviceAvailable(m_client->connectedModels().contains(m_model.id()));
     m_lcdPage->setStatus({m_model.name(), m_profileName, m_mode, m_client->recording()});
-
-    if (m_trayStatus) {
-        m_trayStatus->setText(available ? tr("Daemon: running") : tr("Daemon: stopped"));
-        m_trayStartStop->setText(available ? tr("Stop daemon") : tr("Start daemon"));
-    }
+    m_tray->setDaemonRunning(available);
 }
 
 QString MainWindow::diagnosisText() const
@@ -888,77 +648,13 @@ void MainWindow::updateLedHint()
                   "Replug the device; if that does not help, log out completely and back in.");
     }
     m_backlightPage->setLedHint(text, canRequest);
-    m_ledAccessAction->setEnabled(canRequest);
+    m_settingsMenu->setLedRequestable(canRequest);
 }
 
 void MainWindow::onLedAccessFinished(bool success, const QString &message)
 {
     updateLedHint();
-    if (success) {
-        QMessageBox::information(this, tr("LED control"),
-                                 tr("Your user was added to the group \"gkey\". Log out completely and back in "
-                                    "(or restart the computer) so that the change takes effect."));
-    } else {
-        QMessageBox::warning(this, tr("LED control"), message);
-    }
-}
-
-void MainWindow::onDaemonAutostartChanged()
-{
-    const SessionSetup::DaemonAutostart state = m_session->daemonAutostart();
-    const bool installed =
-        state != SessionSetup::DaemonAutostart::NotInstalled && state != SessionSetup::DaemonAutostart::Unknown;
-    m_daemonAutostartAction->setEnabled(installed);
-    m_daemonAutostartAction->setChecked(state == SessionSetup::DaemonAutostart::Enabled);
-    m_daemonAutostartAction->setToolTip(installed ? QString()
-                                                  : tr("The systemd user unit gkeyd.service is not installed."));
-    if (m_firstRunPending && isVisible())
-        QTimer::singleShot(300, this, &MainWindow::askFirstRunSetup);
-}
-
-// First start of the window: offer the daemon autostart and LED access in one dialog.
-void MainWindow::askFirstRunSetup()
-{
-    if (!m_firstRunPending || m_session->daemonAutostart() == SessionSetup::DaemonAutostart::Unknown)
-        return;
-    m_firstRunPending = false;
-    QSettings().setValue(QStringLiteral("setup/done"), true);
-
-    const SessionSetup::DaemonAutostart daemon = m_session->daemonAutostart();
-    const bool offerDaemon =
-        daemon == SessionSetup::DaemonAutostart::Disabled || daemon == SessionSetup::DaemonAutostart::Masked;
-    const GroupAccess::State group = m_session->ledGroupState();
-    const bool offerLed = group == GroupAccess::State::NotMember || group == GroupAccess::State::Missing;
-    if (!offerDaemon && !offerLed)
-        return;
-
-    QDialog dialog(this);
-    dialog.setWindowTitle(tr("Set up gkey-config"));
-    auto *layout = new QVBoxLayout(&dialog);
-    auto *intro = new QLabel(tr("Recommended for everyday use (can be changed later in the Settings menu):"), &dialog);
-    intro->setWordWrap(true);
-    layout->addWidget(intro);
-    auto *daemonBox = new QCheckBox(tr("Start the daemon gkeyd at every login"), &dialog);
-    daemonBox->setChecked(true);
-    daemonBox->setVisible(offerDaemon);
-    layout->addWidget(daemonBox);
-    auto *ledBox =
-        new QCheckBox(tr("Allow LED control (group \"gkey\"; asks for the administrator password)"), &dialog);
-    ledBox->setChecked(true);
-    ledBox->setVisible(offerLed);
-    layout->addWidget(ledBox);
-    auto *buttons = new QDialogButtonBox(&dialog);
-    buttons->addButton(tr("Set up"), QDialogButtonBox::AcceptRole);
-    buttons->addButton(tr("Later"), QDialogButtonBox::RejectRole);
-    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-    layout->addWidget(buttons);
-    if (dialog.exec() != QDialog::Accepted)
-        return;
-    if (offerDaemon && daemonBox->isChecked())
-        m_session->setDaemonAutostart(true);
-    if (offerLed && ledBox->isChecked())
-        m_session->requestLedAccess();
+    m_settingsMenu->reportLedAccess(success, message);
 }
 
 void MainWindow::runSystemctl(const QString &verb)
@@ -970,47 +666,14 @@ void MainWindow::runSystemctl(const QString &verb)
     });
 }
 
-bool MainWindow::setupTray()
+bool MainWindow::hasTray() const
 {
-    if (m_tray)
-        return true;
-    if (!QSystemTrayIcon::isSystemTrayAvailable())
-        return false;
-
-    m_tray = new QSystemTrayIcon(trayIcon(), this);
-    m_tray->setToolTip(tr("G-Key Configuration"));
-    auto *menu = new QMenu(this);
-    menu->addAction(tr("Open configuration"), this, &MainWindow::showWindow);
-    menu->addSeparator();
-    m_trayStatus = menu->addAction(QString());
-    m_trayStatus->setEnabled(false);
-    m_trayStartStop = menu->addAction(QString(), this, [this] {
-        runSystemctl(m_client->available() ? QStringLiteral("stop") : QStringLiteral("start"));
-    });
-    menu->addAction(tr("Restart daemon"), this, [this] { runSystemctl(QStringLiteral("restart")); });
-    menu->addAction(m_daemonAutostartAction);
-    menu->addMenu(m_trayIconMenu);
-    menu->addSeparator();
-    menu->addAction(tr("Quit tray icon"), this, &MainWindow::quit);
-    m_tray->setContextMenu(menu);
-    connect(m_tray, &QSystemTrayIcon::activated, this, [this](QSystemTrayIcon::ActivationReason reason) {
-        if (reason == QSystemTrayIcon::Trigger) {
-            if (isVisible() && !isMinimized())
-                hide();
-            else
-                showWindow();
-        }
-    });
-    m_tray->show();
-    updateDaemonState();
-    return true;
+    return m_tray->exists();
 }
 
-// The tray icon in the variant chosen under Settings > Tray icon.
-QIcon MainWindow::trayIcon() const
+bool MainWindow::setupTray()
 {
-    const QString name = QSettings().value(QStringLiteral("tray/icon")).toString();
-    return TrayIcon::icon(TrayIcon::styleFromName(name), appIcon());
+    return m_tray->setup(m_settingsMenu->daemonAutostartAction());
 }
 
 void MainWindow::showWindow()
@@ -1021,8 +684,7 @@ void MainWindow::showWindow()
         show();
     raise();
     activateWindow();
-    if (m_firstRunPending)
-        QTimer::singleShot(300, this, &MainWindow::askFirstRunSetup);
+    m_settingsMenu->windowShown();
 }
 
 // Unsaved steps of a macro would be lost when the program ends: show them and ask.
@@ -1050,14 +712,9 @@ void MainWindow::closeEvent(QCloseEvent *event)
 {
     if (m_macroEditor->isRecording())
         m_macroEditor->setRecordingFromDevice(false);
-    if (m_tray && !m_quitting) {
+    if (m_tray->exists() && !m_quitting) {
         hide();
-        if (!m_trayHintShown) {
-            m_trayHintShown = true;
-            m_tray->showMessage(tr("G-Key Configuration"),
-                                tr("Still running in the system tray. The daemon keeps working without it."),
-                                QSystemTrayIcon::Information, 4000);
-        }
+        m_tray->showClosedHint();
         event->ignore();
         return;
     }
