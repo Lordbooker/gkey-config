@@ -28,6 +28,7 @@ add_executable(gkey-config
     SessionSetup.h
     SettingsMenu.cpp
     SettingsMenu.h
+    StartModel.h
     StickPage.cpp
     StickPage.h
     TrayController.cpp

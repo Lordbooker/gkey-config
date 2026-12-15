@@ -18,6 +18,7 @@
 #include "SessionSetup.h"
 #include "Settings.h"
 #include "SettingsMenu.h"
+#include "StartModel.h"
 #include "StickPage.h"
 #include "TrayController.h"
 
@@ -38,6 +39,7 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QPushButton>
+#include <QSettings>
 #include <QSplitter>
 #include <QStatusBar>
 #include <QTabWidget>
@@ -49,6 +51,8 @@
 #include <linux/input-event-codes.h>
 
 namespace {
+
+const QString LastModelKey = QStringLiteral("device/last");
 
 QString keyTitle(const DeviceModel &model, const QString &keyId)
 {
@@ -158,12 +162,21 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     });
     diagnosisTimer->start();
 
-    // Start with a connected model, else the first one.
-    const QStringList connected = m_client->connectedModels();
-    if (!connected.isEmpty())
-        selectModel(connected.first());
-    else if (!m_registry.models().isEmpty())
-        selectModel(m_registry.models().first().id());
+    // Start with the device chosen last. Without one, the daemon's answer
+    // decides: the first connected device, once the status has arrived.
+    const QString last = QSettings().value(LastModelKey).toString();
+    selectModel(chooseStartModel(last, modelOrder(), m_client->connectedModels()));
+    if (!m_registry.findById(last)) {
+        m_pickConnectedModel = true;
+        m_client->refreshStatus(this, [this] {
+            if (!m_pickConnectedModel)
+                return;
+            m_pickConnectedModel = false;
+            const QString model = chooseStartModel({}, modelOrder(), m_client->connectedModels());
+            if (!model.isEmpty() && model != m_model.id())
+                selectModel(model);
+        });
+    }
     updateDaemonState();
     resize(1100, 720);
 }
@@ -182,7 +195,7 @@ void MainWindow::setupUi()
     toolbar->addWidget(new QLabel(tr(" Device: "), this));
     toolbar->addWidget(m_modelCombo);
     connect(m_modelCombo, &QComboBox::activated, this,
-            [this](int index) { selectModel(m_modelCombo->itemData(index).toString()); });
+            [this](int index) { chooseModel(m_modelCombo->itemData(index).toString()); });
 
     toolbar->addSeparator();
     toolbar->addWidget(new QLabel(tr(" Profile: "), this));
@@ -484,7 +497,7 @@ void MainWindow::onBindingChanged(const QString &keyId, const std::optional<Acti
 void MainWindow::onProfileChosen(const QString &modelId, const QString &name)
 {
     if (modelId != m_model.id())
-        showModel(modelId);
+        chooseModel(modelId);
     if (m_store)
         m_store->reload();
     m_profileName = name;
@@ -731,8 +744,24 @@ bool MainWindow::showModel(const QString &modelId)
 {
     if (!m_registry.findById(modelId))
         return false;
+    m_pickConnectedModel = false;
     selectModel(modelId);   // also updates the model selector
     return true;
+}
+
+// A device the user chose: shown, and shown again at the next start.
+void MainWindow::chooseModel(const QString &modelId)
+{
+    if (showModel(modelId))
+        QSettings().setValue(LastModelKey, modelId);
+}
+
+QStringList MainWindow::modelOrder() const
+{
+    QStringList order;
+    for (const DeviceModel &model : m_registry.models())
+        order.append(model.id());
+    return order;
 }
 
 void MainWindow::showKey(const QString &keyId, int tab)
