@@ -6,6 +6,8 @@ All notable changes to gkey-config are documented in this file. The format follo
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-15
+
 ### Changed
 
 - Configuration tool: it starts with the device that was chosen last in the device selector (or
@@ -293,7 +295,8 @@ First release.
 - Translations: English, German, French, Italian, Spanish, Portuguese.
 - Packages for Ubuntu 26.04 and Fedora 44, AUR package `gkey-config`.
 
-[Unreleased]: https://github.com/Lordbooker/gkey-config/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/Lordbooker/gkey-config/compare/v1.10.1...HEAD
+[1.10.1]: https://github.com/Lordbooker/gkey-config/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/Lordbooker/gkey-config/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/Lordbooker/gkey-config/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/Lordbooker/gkey-config/compare/v1.8.0...v1.8.1
