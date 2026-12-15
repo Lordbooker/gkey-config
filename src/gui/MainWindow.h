@@ -68,6 +68,8 @@ private:
     void quit();
     bool confirmUnsavedMacro();
     void selectModel(const QString &modelId);
+    void chooseModel(const QString &modelId);
+    QStringList modelOrder() const;
     void reloadProfiles();
     void reloadView();
     void selectKey(const QString &keyId);
@@ -123,4 +125,7 @@ private:
 
     TrayController *m_tray = nullptr;
     bool m_quitting = false;
+    // Without a device chosen last: switch to the first connected one once
+    // the daemon has answered, unless a device was shown in the meantime.
+    bool m_pickConnectedModel = false;
 };

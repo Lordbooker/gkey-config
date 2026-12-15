@@ -6,6 +6,17 @@ All notable changes to gkey-config are documented in this file. The format follo
 
 ## [Unreleased]
 
+### Changed
+
+- Configuration tool: it starts with the device that was chosen last in the device selector (or
+  by an imported profile). On the first start it shows the first connected device, in the order
+  of the selector.
+
+### Fixed
+
+- Configuration tool: since 1.8.1 it always started with the Logitech G11, even with another
+  device connected, because the daemon's answer arrived after the choice.
+
 ## [1.10.0] - 2026-12-12
 
 ### Added
