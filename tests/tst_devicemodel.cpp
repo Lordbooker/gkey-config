@@ -140,7 +140,7 @@ void TestDeviceModel::g15Model()
     const DeviceModel *model = registry.findByUsb(0x046d, 0xc222);
     QVERIFY(model);
     QCOMPARE(model->id(), QStringLiteral("g15"));
-    QVERIFY(!model->tested());
+    QVERIFY(model->tested());   // tested by a user, issue #49
     QCOMPARE(model->inputs().value(QStringLiteral("keys")), QStringLiteral("Logitech Gaming Keyboard Gaming Keys"));
     QCOMPARE(model->keyById(QStringLiteral("BD"))->role, DeviceModel::KeyRole::LcdNext);
     QCOMPARE(model->keyForCode(QStringLiteral("keys"), KEY_KBD_LCD_MENU5)->id, QStringLiteral("L4"));

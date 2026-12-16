@@ -6,6 +6,12 @@ All notable changes to gkey-config are documented in this file. The format follo
 
 ## [Unreleased]
 
+### Changed
+
+- Logitech G15 (first version) is marked as tested: a user confirmed it with 1.10.1
+  ([#49](https://github.com/Lordbooker/gkey-config/issues/49)). The device selector no longer
+  shows *(untested)* for it.
+
 ## [1.10.1] - 2026-12-15
 
 ### Changed

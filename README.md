@@ -40,7 +40,7 @@ or keyd.
 |---|---|
 | [Logitech G13](https://github.com/Lordbooker/gkey-config/wiki/Logitech-G13) | supported (Linux 6.19 or newer) |
 | [Logitech G510](https://github.com/Lordbooker/gkey-config/wiki/Logitech-G510) | untested |
-| [Logitech G15](https://github.com/Lordbooker/gkey-config/wiki/Logitech-G15) | untested |
+| [Logitech G15](https://github.com/Lordbooker/gkey-config/wiki/Logitech-G15) | supported, tested by a user (Linux 5.5 or newer) |
 | [Logitech G15 v2](https://github.com/Lordbooker/gkey-config/wiki/Logitech-G15-v2) | untested |
 | [Logitech G11](https://github.com/Lordbooker/gkey-config/wiki/Logitech-G11) | untested |
 
