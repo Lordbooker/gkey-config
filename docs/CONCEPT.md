@@ -50,7 +50,8 @@ work, because nothing below the GUI depends on the display server.
 
 Only a **G13** is available for testing *(decided)*. The model files for G11, G15, G15 v2 and G510
 are derived from the kernel source only and are marked **untested** in the GUI and documentation
-until someone with the device confirms them.
+until someone with the device confirms them. The **G15** (first version) was confirmed by a user
+with 1.10.1 (issue #49, 2026-12-16) and is marked tested since then.
 
 **G13 verified on hardware on 2026-10-21** (Arch Linux, kernel 7.2.11, `scripts/probe-g13.sh` – now
 `scripts/probe-device.sh` – and
@@ -731,7 +732,10 @@ untested:
 
 ### 13.0a G15 *(2026-10-22)*
 
-Same scheme as the G510 (kernel driver, libg15; untested, no hardware), differences only:
+Same scheme as the G510 (kernel driver, libg15; untested, no hardware), differences only.
+*Tested by a user with 1.10.1 (issue #49, CachyOS, Linux 7.3.8): device detection, G keys, M keys,
+key backlight, LCD with intro and all pages, text from scripts, macro recording and playback,
+start after login; the model file is marked tested since then.*
 
 * USB 046d:c222, no audio interface; no mute keys.
 * LCD keys as stated in the driver for the G15: `KEY_KBD_LCD_MENU1` = round button left of the LCD
@@ -791,7 +795,7 @@ Agreed ideas that are not scheduled yet:
 |---|---|---|
 | 1 | File format for settings, profiles, macros | JSON (Qt built-in, no extra dependency) |
 | 2 | Package targets | only distribution releases with kernel ≥ 6.19 |
-| 3 | Test hardware | G13 only; other models shipped as untested |
+| 3 | Test hardware | G13 only; other models shipped as untested (G15 since confirmed by a user, issue #49) |
 | 4 | linux-g13-driver | package conflict |
 | 5 | LED permissions | dedicated group `gkey` (see 9.1a) |
 | 6 | Daemon autostart | per user: the GUI enables `gkeyd.service` with `systemctl --user` (asked on its first start, switch in *Settings*); packages enable nothing. D-Bus activation starts the daemon for scripts; the GUI never activates it. |

@@ -1,7 +1,7 @@
 {
   "id": "g15",
   "name": "Logitech G15",
-  "tested": false,
+  "tested": true,
   "minKernel": "5.5",
   "usb": [
     { "vendor": "046d", "product": "c222" }
