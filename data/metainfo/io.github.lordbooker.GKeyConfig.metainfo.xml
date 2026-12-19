@@ -89,6 +89,15 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.11.0" date="2026-12-19">
+      <description>
+        <p>New command line tool gkeyctl for scripts: switch profiles and layers, set the
+          backlight, run macros, write text to the LCD and show its pages. In the launch options
+          of a Steam game it can switch to a profile of its own while the game runs.</p>
+        <p>The Logitech G15 and the NVIDIA GPU pages of the LCD are confirmed to work on real
+          hardware.</p>
+      </description>
+    </release>
     <release version="1.10.1" date="2026-12-15">
       <description>
         <p>The configuration tool starts with the device chosen last; on the first start with the

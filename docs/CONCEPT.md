@@ -161,7 +161,7 @@ again on our own G13 before use.
 | Component | Binary / file | Content |
 |---|---|---|
 | Daemon | `gkeyd` | device handling, bindings, macros, LEDs, LCD, D-Bus API |
-| Command line tool | `gkeyctl` | client of the D-Bus API for scripts *(after 1.10.1)* |
+| Command line tool | `gkeyctl` | client of the D-Bus API for scripts *(1.11.0)* |
 | GUI | `gkey-config` | device image, profile and macro editing, tray icon |
 | Model files | `/usr/share/gkey-config/models/*.json` | per-model description (section 4) |
 | KWin script *(milestone 6, not implemented)* | `/usr/share/kwin/scripts/gkey-config/` | focus reporting on KDE Plasma |
@@ -171,7 +171,7 @@ again on our own G13 before use.
 | D-Bus activation | `/usr/share/dbus-1/services/io.github.lordbooker.GKeyConfig.service` | starts `gkeyd.service` on a call to the bus name |
 | Tray autostart | `/etc/xdg/autostart/gkey-config-tray.desktop` | tray icon at login (per user switchable) |
 
-`gkeyctl` *(added after 1.10.1, decided 2026-12-19)* is a small client of the D-Bus API (section
+`gkeyctl` *(1.11.0, decided 2026-12-19)* is a small client of the D-Bus API (section
 10), Qt Core and DBus only, no own daemon logic: `status [--json]`, `profiles`, `profile
 [NAME|next|previous]`, `mode [1-3]`, `backlight R G B|#RRGGBB|reset`, `macros`, `macro run|stop`,
 `lcd text [-s SECONDS] LINE...` (`-` reads standard input), `lcd page PAGE`, `record on|off`,
