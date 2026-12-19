@@ -133,7 +133,7 @@ int run(const Ctl::Command &command)
         const auto current = status(true);
         if (!current)
             return current.error();
-        for (const QJsonValue &name : current->value(u"macros").toArray())
+        for (const auto &name : current->value(u"macros").toArray())
             out() << name.toString() << '\n';
         return Ctl::ExitOk;
     }
@@ -167,7 +167,7 @@ int run(const Ctl::Command &command)
 
     switch (command.verb) {
     case Verb::Profiles:
-        for (const QJsonValue &name : info.value(u"profiles").toArray())
+        for (const auto &name : info.value(u"profiles").toArray())
             out() << name.toString() << '\n';
         return Ctl::ExitOk;
     case Verb::Profile: {

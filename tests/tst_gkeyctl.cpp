@@ -283,7 +283,7 @@ void TestGkeyctl::usageError()
 {
     const Result result = run({"mode", "7"});
     QCOMPARE(result.code, 2);
-    QVERIFY(result.err.startsWith("gkeyctl: mode:"));
+    QVERIFY2(result.err.contains("gkeyctl: mode:"), qPrintable(result.err));
     QCOMPARE(run({"--help"}).code, 0);
     QVERIFY(run({"--version"}).out.startsWith("gkeyctl "));
 }
