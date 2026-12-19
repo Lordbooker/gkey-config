@@ -2,7 +2,9 @@
 
 Status: **approved on 2026-10-21.** Milestones 1–5 done and tested on the G13 (2026-10-21);
 translations and milestone 8 (packages, autostart, release workflow) done for version 1.0.0.
-Milestones 6 and 7 are postponed until after 1.0.
+Milestones 6 and 7 are postponed until after 1.0. Refreshed on 2026-12-19 for version 1.10.1:
+milestone 6 (per-application profiles) is still open, the KWin script and GNOME Shell extension
+named below do not exist yet.
 
 gkey-config configures the gaming keys of Logitech G keyboards and keypads that are driven by the
 Linux kernel driver `hid-lg-g15`. It does **not** talk to the USB device itself and does not depend on
@@ -161,8 +163,8 @@ again on our own G13 before use.
 | Daemon | `gkeyd` | device handling, bindings, macros, LEDs, LCD, D-Bus API |
 | GUI | `gkey-config` | device image, profile and macro editing, tray icon |
 | Model files | `/usr/share/gkey-config/models/*.json` | per-model description (section 4) |
-| KWin script | `/usr/share/kwin/scripts/gkey-config/` | focus reporting on KDE Plasma |
-| GNOME Shell extension | `/usr/share/gnome-shell/extensions/…` | focus reporting on GNOME |
+| KWin script *(milestone 6, not implemented)* | `/usr/share/kwin/scripts/gkey-config/` | focus reporting on KDE Plasma |
+| GNOME Shell extension *(milestone 6, not implemented)* | `/usr/share/gnome-shell/extensions/…` | focus reporting on GNOME |
 | udev rule | `/usr/lib/udev/rules.d/70-gkey-config.rules` | permissions (section 9) |
 | systemd user unit | `/usr/lib/systemd/user/gkeyd.service` | daemon service |
 | D-Bus activation | `/usr/share/dbus-1/services/io.github.lordbooker.GKeyConfig.service` | starts `gkeyd.service` on a call to the bus name |
@@ -499,7 +501,7 @@ buttons are left to the system as well.
   * nvidia: the first NVIDIA GPU through NVML (`libnvidia-ml.so.1`, loaded at runtime with
     `QLibrary`, no build or package dependency): load, graphics and memory clock, GPU temperature
     (NVML has no hotspot or memory temperature for consumer cards), VRAM, power and fan (percent).
-    Untested on hardware. NVML is only touched when sysfs shows an NVIDIA graphics device
+    Confirmed working on real NVIDIA hardware (reported 2026-12-19). NVML is only touched when sysfs shows an NVIDIA graphics device
     (`/sys/bus/pci/devices/*`, vendor `0x10de`, class `0x03xxxx`, the first by PCI address)
     *(1.10.0)*: without one the library is not loaded. A device that the kernel has put to sleep
     (`power/runtime_status` `suspended`/`suspending`) is not woken; the page says "NVIDIA GPU
@@ -509,7 +511,7 @@ buttons are left to the system as well.
     is not supported (no load values). Tests use a fake NVML library (`tests/fake_nvml.cpp`).
   * Values the driver does not report are shown as "--" or left out; without the GPU the page
     shows the reason (e.g. "no NVIDIA driver (NVML)").
-* A media page is a possible later addition.
+* A media page is a possible later addition (see 13.1).
 * G15/G510 LCD: after the protocol has been analysed on hardware.
 
 ---
@@ -530,7 +532,12 @@ manually stays active. A profile can be locked, which disables automatic switchi
 helper, automatic switching is simply unavailable; everything else works.
 
 The exact KWin scripting API (Plasma 6) and GNOME Shell extension API are checked when this part is
-implemented *(verify)*.
+implemented *(verify)*. Notes from a first look (2026-12-19, forum posts and bug reports, not yet
+tried): Plasma 6 scripts connect to `workspace.windowActivated` (Plasma 5: `clientActivated`) and
+send with `callDBus`; KWin scripts cannot receive D-Bus signals, so the direction is one-way
+(script → daemon); the signal can fire several times per activation, so the daemon must ignore
+repeated reports. A GNOME Shell extension declares the supported Shell versions in its metadata
+and has to be checked for every new GNOME release.
 
 ---
 
@@ -613,7 +620,7 @@ calls reach the daemon in the order they are made.
 
 | Kind | Signature | Notes |
 |---|---|---|
-| Method | `Status() → s` | JSON: `version`, `recording`, `devices[]` (`model`, `syspath`, `ledPermission`), `models{id: {name, tested, profile, mode, profiles[], profileDir}}`, `macros[]`, `macroDir` |
+| Method | `Status() → s` | JSON: `version`, `recording`, `devices[]` (`model`, `syspath`, `ledPermission`, `lcdPage`, `stickCenter`), `models{id: {name, tested, profile, mode, profiles[], profileDir}}`, `macros[]`, `macroDir` |
 | Method | `SetProfile(s model, s name) → b` | |
 | Method | `SetMode(s model, i mode) → b` | 1–3 |
 | Method | `SetBacklight(s model, i r, i g, i b) → b` | temporary, until the next profile change |
@@ -622,13 +629,13 @@ calls reach the daemon in the order they are made.
 | Method | `RunMacro(s name) → b` / `StopMacros()` | plays once; a macro runs at most once at a time, a call while it is still running is ignored (true); false if it does not exist |
 | Method | `SetRecording(b)` | MR LED and `RecordingChanged` |
 | Method | `LcdText(s text, i seconds)` | text page; lines are separated by newline characters (a literal backslash-n is not interpreted); seconds 0 = until the page is changed |
-| Method | `LcdPage(s page)` | `next`, `previous`, `status`, `system`, `clock`, `text`, `intro` (plays the start animation) |
+| Method | `LcdPage(s page)` | `next`, `previous`, `status`, `system`, `cpu`, `amdgpu`, `nvidia`, `clock`, `text`, `profile`, `intro` (plays the start animation) |
 | Method | `CalibrateStick(s model) → b` | current stick position becomes the rest position |
 | Property | `Recording` (b) | |
 | Signals | `DeviceAdded(s model, s syspath)`, `DeviceRemoved(s, s)`, `ProfileChanged(s model, s name)`, `ModeChanged(s model, i mode)`, `KeyEvent(s model, s key, b pressed)`, `RecordingChanged(b)` | |
 
 `KeyEvent` lets the GUI highlight pressed keys and lets the user pick a key by pressing it.
-`Status` also lists `lcdPage` and `stickCenter` per device. Planned for milestone 6: `ReportFocus`,
+Planned for milestone 6: `ReportFocus`,
 `LockProfile`.
 
 ---
@@ -705,7 +712,7 @@ on the device).
 | 7 | G11/G15/G15 v2/G510 model files (untested) and image areas, diagnostics, import from linux-g13-driver | – (G13 only) |
 | 8 | Packages (Arch/AUR, Ubuntu, Fedora), autostart and LED setup in the GUI, release workflow, documentation | – |
 
-Done: 1–5 and 8 (releases 1.0.0–1.1.1). Postponed: 6. Milestone 7: model files for
+Done: 1–5 and 8 (releases 1.0.0–1.1.1; current release 1.10.1). Postponed: 6. Milestone 7: model files for
 G510, G15, G11 and G15 v2 are done in 1.2.0 (untested, see 13.0–13.0c); the import from linux-g13-driver is
 dropped (see 5.4).
 
@@ -779,13 +786,22 @@ Agreed ideas that are not scheduled yet:
 * **Logitech G710 / G710+** *(noted 2026-10-23, watch)*. A patch adds them to `hid-lg-g15`
   (USB 046d:c24d; "[PATCH] HID: lg-g15: Add support for the Logitech G710/G710+ gaming
   keyboards", Xavier Bestel, posted 2026-04 and again 2026-05-18). Not in the kernel as of
-  2026-10-22 (master during the 7.4 merge window). Once merged: model file after the same scheme
-  as G510/G15 (untested), `minKernel` = the first release containing it.
+  2026-10-22 (master during the 7.4 merge window). Checked again on 2026-12-19: still no sign of
+  a merge (only the list postings; the May version got review remarks about a data race on the
+  transfer buffer during probe and events arriving before the LEDs are registered); confirm in
+  the `hid.git` tree before relying on it. Once merged: model file after the same scheme as
+  G510/G15 (untested), `minKernel` = the first release containing it.
 
 * **NVIDIA GPUs on the LCD system page** *(done in 1.10.0, see 7.2)*: system page, sleeping GPUs
-  and tests with a fake NVML. Still untested on real hardware; open: whether an open NVML
+  and tests with a fake NVML. Confirmed working on real NVIDIA hardware (reported 2026-12-19).
+  Still open: whether an open NVML
   connection keeps a GPU with runtime power management awake (if not, the system page could use
   NVML there too).
+
+* **LCD media page** *(idea, noted 2026-12-19, not decided)*: title, artist and playback state of
+  the current player through MPRIS (`org.mpris.MediaPlayer2.*` on the session bus, which the
+  daemon already uses); possibly bindable `lcd` or media actions for play/pause and next. Details
+  (choice among several players, progress bar, long titles) still to be worked out.
 
 ---
 

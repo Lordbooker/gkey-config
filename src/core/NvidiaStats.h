@@ -13,7 +13,7 @@
 // Values of an NVIDIA GPU through NVML (libnvidia-ml.so.1, part of the
 // proprietary driver; readable without special rights). The library is loaded
 // at runtime when it exists, so there is no build or package dependency.
-// Untested on hardware (no NVIDIA test GPU).
+// Confirmed working on real NVIDIA hardware (reported 2026-12-19).
 //
 // NVML is only touched when sysfs shows an NVIDIA graphics device that is
 // awake: without one the library is not even loaded, and a GPU that the
