@@ -6,6 +6,13 @@ All notable changes to gkey-config are documented in this file. The format follo
 
 ## [Unreleased]
 
+### Added
+
+- Command line tool `gkeyctl` for scripts: switch profiles and layers, set the backlight, run
+  macros, write text to the LCD (also from standard input), show LCD pages, show the status
+  (also as JSON). Example for the launch options of a Steam game:
+  `gkeyctl profile "My game"; %command%; gkeyctl profile Default`.
+
 ### Changed
 
 - Logitech G15 (first version) is marked as tested: a user confirmed it with 1.10.1

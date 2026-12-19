@@ -20,7 +20,7 @@ KEEP=/etc/atomic-update.conf.d/gkey-config.conf
 
 systemctl --user disable --now gkeyd.service 2>/dev/null || true
 
-rm -f "$PREFIX/bin/gkeyd" "$PREFIX/bin/gkey-config" \
+rm -f "$PREFIX/bin/gkeyd" "$PREFIX/bin/gkeyctl" "$PREFIX/bin/gkey-config" \
     "$PREFIX/share/applications/io.github.lordbooker.GKeyConfig.desktop" \
     "$PREFIX/share/metainfo/io.github.lordbooker.GKeyConfig.metainfo.xml" \
     "$PREFIX/share/dbus-1/services/io.github.lordbooker.GKeyConfig.service" \

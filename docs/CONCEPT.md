@@ -161,6 +161,7 @@ again on our own G13 before use.
 | Component | Binary / file | Content |
 |---|---|---|
 | Daemon | `gkeyd` | device handling, bindings, macros, LEDs, LCD, D-Bus API |
+| Command line tool | `gkeyctl` | client of the D-Bus API for scripts *(after 1.10.1)* |
 | GUI | `gkey-config` | device image, profile and macro editing, tray icon |
 | Model files | `/usr/share/gkey-config/models/*.json` | per-model description (section 4) |
 | KWin script *(milestone 6, not implemented)* | `/usr/share/kwin/scripts/gkey-config/` | focus reporting on KDE Plasma |
@@ -170,8 +171,20 @@ again on our own G13 before use.
 | D-Bus activation | `/usr/share/dbus-1/services/io.github.lordbooker.GKeyConfig.service` | starts `gkeyd.service` on a call to the bus name |
 | Tray autostart | `/etc/xdg/autostart/gkey-config-tray.desktop` | tray icon at login (per user switchable) |
 
-A command line tool (`gkeyctl`) is not part of version 1; the D-Bus API can be used with `busctl`
-or `qdbus` in the meantime.
+`gkeyctl` *(added after 1.10.1, decided 2026-12-19)* is a small client of the D-Bus API (section
+10), Qt Core and DBus only, no own daemon logic: `status [--json]`, `profiles`, `profile
+[NAME|next|previous]`, `mode [1-3]`, `backlight R G B|#RRGGBB|reset`, `macros`, `macro run|stop`,
+`lcd text [-s SECONDS] LINE...` (`-` reads standard input), `lcd page PAGE`, `record on|off`,
+`calibrate`, `reload`. `--model` names the model; without it the model of the connected devices
+is used when there is exactly one. Profile names are matched as the key action `profile` does
+(`next`, `previous`, case ignored when unambiguous); this is done in `gkeyctl` from `Status`, so
+the D-Bus interface stays unchanged. `status` does not start the daemon (no D-Bus activation);
+every other command does, like any call to the bus name. Exit status: 0 done, 1 refused or not
+found, 2 wrong command line, 3 daemon not running or not answering. One use: Steam launch options
+`gkeyctl profile NAME; %command%; gkeyctl profile Default` switch profiles per game on every
+desktop and in the Steam Deck's gaming mode, without the focus helpers of section 8. Messages are
+English only (like the daemon's log). Tests: `tst_ctlcommand` (command line, choice of model and
+profile), `tst_gkeyctl` (the program against a fake daemon on a private bus).
 
 ### 3.2 Technology
 

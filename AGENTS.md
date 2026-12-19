@@ -52,6 +52,7 @@
     system statistics.
   - `src/daemon/` – `gkeyd`: evdev grab, uinput output, LEDs (sysfs), LCD (hidraw), D-Bus service.
   - `src/gui/` – the Qt Widgets application; talks to the daemon only over D-Bus.
+  - `src/ctl/` – `gkeyctl`, the command line client of the D-Bus API.
   - `tests/` – Qt Test suites (`tst_*.cpp`); `tests/fake_nvml.cpp` stands in for NVML.
 - **Device models:** `data/models/*.json`, loaded at runtime; a new device is mainly a new model
   file. The physical meaning of `KEY_KBD_LCD_MENUx` differs per model.

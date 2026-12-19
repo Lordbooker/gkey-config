@@ -37,7 +37,7 @@ as_deck "cd ~/Downloads && tar -xzf $(basename "$ARCHIVE") && cd gkey-config-*-s
          && GKEY_SKIP_KERNEL_CHECK=1 ./install.sh"
 
 echo "== check"
-for f in .local/bin/gkeyd .local/bin/gkey-config .local/share/gkey-config/uninstall.sh \
+for f in .local/bin/gkeyd .local/bin/gkeyctl .local/bin/gkey-config .local/share/gkey-config/uninstall.sh \
          .local/share/gkey-config/models/g13.json .local/share/applications/io.github.lordbooker.GKeyConfig.desktop \
          .local/share/dbus-1/services/io.github.lordbooker.GKeyConfig.service \
          .local/share/icons/hicolor/scalable/apps/gkey-config.svg \
@@ -62,6 +62,7 @@ models=$(as_deck "$DECK_HOME/.local/bin/gkeyd --list-models" | cut -f1 | tr '\n'
 echo "models: $models"
 [ "$models" = "g11 g13 g15 g15v2 g510 " ] || fail "gkeyd does not find the device models"
 as_deck "QT_QPA_PLATFORM=offscreen $DECK_HOME/.local/bin/gkey-config --version" || fail "gkey-config does not start"
+as_deck "$DECK_HOME/.local/bin/gkeyctl --version" || fail "gkeyctl does not start"
 
 echo "== uninstall"
 as_deck "$DECK_HOME/.local/share/gkey-config/uninstall.sh"

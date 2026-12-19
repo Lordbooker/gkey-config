@@ -98,6 +98,7 @@ set(GKEY_DATA_DIR "${CMAKE_INSTALL_FULL_DATADIR}/gkey-config")
 # --- Targets --------------------------------------------------------------------
 add_subdirectory(src/core)
 add_subdirectory(src/daemon)
+add_subdirectory(src/ctl)
 if(BUILD_GUI)
     add_subdirectory(src/gui)
 endif()

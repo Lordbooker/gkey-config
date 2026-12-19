@@ -27,6 +27,7 @@ gkey_add_test(tst_lcdcontroller LIBS gkeyd-lib)
 gkey_add_test(tst_daemon LIBS gkeyd-lib)
 gkey_add_test(tst_session)
 gkey_add_test(tst_diagnosis)
+gkey_add_test(tst_ctlcommand LIBS gkeyctl-lib)
 if(BUILD_GUI)
     gkey_add_test(tst_startmodel)
     target_include_directories(tst_startmodel PRIVATE ${CMAKE_SOURCE_DIR}/src/gui)
@@ -42,6 +43,10 @@ target_compile_definitions(tst_systemstats PRIVATE GKEY_FAKE_NVML="$<TARGET_FILE
 find_program(DBUS_RUN_SESSION dbus-run-session)
 if(DBUS_RUN_SESSION)
     gkey_add_test(tst_dbus LIBS gkeyd-lib Qt6::DBus WRAPPER ${DBUS_RUN_SESSION} --)
+    # The program gkeyctl against a fake daemon.
+    gkey_add_test(tst_gkeyctl LIBS Qt6::DBus WRAPPER ${DBUS_RUN_SESSION} --)
+    add_dependencies(tst_gkeyctl gkeyctl)
+    target_compile_definitions(tst_gkeyctl PRIVATE GKEY_CTL="$<TARGET_FILE:gkeyctl>")
     if(BUILD_GUI)
         # The GUI's D-Bus client against a fake daemon that answers late.
         gkey_add_test(tst_daemonclient LIBS Qt6::DBus Qt6::Gui WRAPPER ${DBUS_RUN_SESSION} --)

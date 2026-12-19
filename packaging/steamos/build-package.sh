@@ -36,7 +36,7 @@ NAME="gkey-config-$VERSION-steamos-x86_64"
 ROOT="$BUILD_DIR/$NAME"
 
 mkdir -p "$ROOT/bin" "$ROOT/share" "$ROOT/system"
-cp "$STAGE/usr/bin/gkeyd" "$STAGE/usr/bin/gkey-config" "$ROOT/bin/"
+cp "$STAGE/usr/bin/gkeyd" "$STAGE/usr/bin/gkeyctl" "$STAGE/usr/bin/gkey-config" "$ROOT/bin/"
 cp -r "$STAGE/usr/share/gkey-config" "$STAGE/usr/share/applications" "$STAGE/usr/share/icons" \
     "$STAGE/usr/share/metainfo" "$ROOT/share/"
 # Templates with the paths of a /usr installation; install.sh puts in the

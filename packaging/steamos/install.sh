@@ -48,7 +48,7 @@ if [ "${GKEY_SKIP_KERNEL_CHECK:-}" != 1 ] && ! modinfo hid-lg-g15 >/dev/null 2>&
 fi
 
 # The programs use the libraries of SteamOS (Qt 6, libevdev, libudev).
-missing=$(ldd "$SOURCE/bin/gkeyd" "$SOURCE/bin/gkey-config" | awk '/not found/ {print $1}' | sort -u)
+missing=$(ldd "$SOURCE/bin/gkeyd" "$SOURCE/bin/gkeyctl" "$SOURCE/bin/gkey-config" | awk '/not found/ {print $1}' | sort -u)
 [ -z "$missing" ] || fail "libraries missing in this SteamOS version: $(echo "$missing" | tr '\n' ' ')"
 
 echo "Installing gkey-config $(cat "$SOURCE/VERSION") into $PREFIX"
@@ -57,7 +57,7 @@ echo "Installing gkey-config $(cat "$SOURCE/VERSION") into $PREFIX"
 install -d "$PREFIX/bin" "$PREFIX/share/gkey-config" "$PREFIX/share/applications" "$PREFIX/share/metainfo" \
     "$PREFIX/share/dbus-1/services" "$PREFIX/share/icons/hicolor/scalable/apps" \
     "$CONFIG/systemd/user" "$CONFIG/autostart"
-install -m 0755 "$SOURCE/bin/gkeyd" "$SOURCE/bin/gkey-config" "$PREFIX/bin/"
+install -m 0755 "$SOURCE/bin/gkeyd" "$SOURCE/bin/gkeyctl" "$SOURCE/bin/gkey-config" "$PREFIX/bin/"
 rm -rf "$PREFIX/share/gkey-config/models"
 cp -r "$SOURCE/share/gkey-config/models" "$PREFIX/share/gkey-config/"
 install -m 0755 "$SOURCE/uninstall.sh" "$PREFIX/share/gkey-config/uninstall.sh"
