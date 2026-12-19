@@ -3,7 +3,7 @@
 
 cmake_minimum_required(VERSION 3.20)
 
-project(gkey-config VERSION 1.10.1 LANGUAGES CXX)
+project(gkey-config VERSION 1.11.0 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------------
 # GKEY_VERSION: displayed version. Default: "git describe" without the leading
@@ -98,6 +98,7 @@ set(GKEY_DATA_DIR "${CMAKE_INSTALL_FULL_DATADIR}/gkey-config")
 # --- Targets --------------------------------------------------------------------
 add_subdirectory(src/core)
 add_subdirectory(src/daemon)
+add_subdirectory(src/ctl)
 if(BUILD_GUI)
     add_subdirectory(src/gui)
 endif()

@@ -171,6 +171,7 @@ case "$GENERATOR" in
         ;;
 esac
 gkeyd --list-models
+gkeyctl --version
 
 mkdir -p "$OUT_DIR"
 cp "$PACKAGE" "$OUT_DIR"/

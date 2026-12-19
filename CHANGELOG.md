@@ -6,11 +6,22 @@ All notable changes to gkey-config are documented in this file. The format follo
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-19
+
+### Added
+
+- Command line tool `gkeyctl` for scripts: switch profiles and layers, set the backlight, run
+  macros, write text to the LCD (also from standard input), show LCD pages, show the status
+  (also as JSON). Example for the launch options of a Steam game:
+  `gkeyctl profile "My game"; %command%; gkeyctl profile Default`.
+
 ### Changed
 
 - Logitech G15 (first version) is marked as tested: a user confirmed it with 1.10.1
   ([#49](https://github.com/Lordbooker/gkey-config/issues/49)). The device selector no longer
   shows *(untested)* for it.
+- NVIDIA GPUs on the LCD (system page and page *NVIDIA GPU*) are confirmed to work on real
+  hardware.
 
 ## [1.10.1] - 2026-12-15
 
@@ -301,7 +312,8 @@ First release.
 - Translations: English, German, French, Italian, Spanish, Portuguese.
 - Packages for Ubuntu 26.04 and Fedora 44, AUR package `gkey-config`.
 
-[Unreleased]: https://github.com/Lordbooker/gkey-config/compare/v1.10.1...HEAD
+[Unreleased]: https://github.com/Lordbooker/gkey-config/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/Lordbooker/gkey-config/compare/v1.10.1...v1.11.0
 [1.10.1]: https://github.com/Lordbooker/gkey-config/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/Lordbooker/gkey-config/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/Lordbooker/gkey-config/compare/v1.8.1...v1.9.0

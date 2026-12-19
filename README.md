@@ -32,7 +32,7 @@ or keyd.
   CPU (clock of each thread), AMD and NVIDIA GPU (clocks, temperatures, VRAM, power, fan), clock,
   text from scripts
 - G13 stick as keys, mouse pointer, scroll wheel or joystick
-- D-Bus API for scripts, tray icon, interface in six languages
+- Command line tool `gkeyctl` and D-Bus API for scripts, tray icon, interface in six languages
 
 ## Supported devices
 
