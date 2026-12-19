@@ -58,27 +58,29 @@ void TestCtlCommand::parseValid_data()
     QTest::addColumn<QString>("model");
 
     using Ctl::Verb;
-    QTest::newRow("help") << QStringList{"--help"} << int(Verb::Help) << QString();
-    QTest::newRow("help command") << QStringList{"help"} << int(Verb::Help) << QString();
-    QTest::newRow("version") << QStringList{"-V"} << int(Verb::Version) << QString();
-    QTest::newRow("status") << QStringList{"status"} << int(Verb::Status) << QString();
-    QTest::newRow("profiles") << QStringList{"profiles"} << int(Verb::Profiles) << QString();
-    QTest::newRow("profile query") << QStringList{"profile"} << int(Verb::Profile) << QString();
-    QTest::newRow("profile model") << QStringList{"-m", "g13", "profile", "WoW"} << int(Verb::Profile)
+    QTest::newRow("help") << QStringList{"--help"} << static_cast<int>(Verb::Help) << QString();
+    QTest::newRow("help command") << QStringList{"help"} << static_cast<int>(Verb::Help) << QString();
+    QTest::newRow("version") << QStringList{"-V"} << static_cast<int>(Verb::Version) << QString();
+    QTest::newRow("status") << QStringList{"status"} << static_cast<int>(Verb::Status) << QString();
+    QTest::newRow("profiles") << QStringList{"profiles"} << static_cast<int>(Verb::Profiles) << QString();
+    QTest::newRow("profile query") << QStringList{"profile"} << static_cast<int>(Verb::Profile) << QString();
+    QTest::newRow("profile model") << QStringList{"-m", "g13", "profile", "WoW"} << static_cast<int>(Verb::Profile)
                                    << QString("g13");
-    QTest::newRow("profile model=") << QStringList{"--model=g510", "profile", "next"} << int(Verb::Profile)
+    QTest::newRow("profile model=") << QStringList{"--model=g510", "profile", "next"} << static_cast<int>(Verb::Profile)
                                     << QString("g510");
-    QTest::newRow("mode") << QStringList{"mode", "3"} << int(Verb::Mode) << QString();
-    QTest::newRow("mode M2") << QStringList{"mode", "M2"} << int(Verb::Mode) << QString();
-    QTest::newRow("backlight reset") << QStringList{"backlight", "reset"} << int(Verb::BacklightReset) << QString();
-    QTest::newRow("macros") << QStringList{"macros"} << int(Verb::Macros) << QString();
-    QTest::newRow("macro run") << QStringList{"macro", "run", "hello"} << int(Verb::MacroRun) << QString();
-    QTest::newRow("macro stop") << QStringList{"macro", "stop"} << int(Verb::MacroStop) << QString();
-    QTest::newRow("lcd page") << QStringList{"lcd", "page", "nvidia"} << int(Verb::LcdPage) << QString();
-    QTest::newRow("lcd page next") << QStringList{"lcd", "page", "next"} << int(Verb::LcdPage) << QString();
-    QTest::newRow("record") << QStringList{"record", "on"} << int(Verb::Record) << QString();
-    QTest::newRow("calibrate") << QStringList{"calibrate"} << int(Verb::Calibrate) << QString();
-    QTest::newRow("reload") << QStringList{"reload"} << int(Verb::Reload) << QString();
+    QTest::newRow("mode") << QStringList{"mode", "3"} << static_cast<int>(Verb::Mode) << QString();
+    QTest::newRow("mode M2") << QStringList{"mode", "M2"} << static_cast<int>(Verb::Mode) << QString();
+    QTest::newRow("backlight reset") << QStringList{"backlight", "reset"} << static_cast<int>(Verb::BacklightReset)
+                                     << QString();
+    QTest::newRow("macros") << QStringList{"macros"} << static_cast<int>(Verb::Macros) << QString();
+    QTest::newRow("macro run") << QStringList{"macro", "run", "hello"} << static_cast<int>(Verb::MacroRun) << QString();
+    QTest::newRow("macro stop") << QStringList{"macro", "stop"} << static_cast<int>(Verb::MacroStop) << QString();
+    QTest::newRow("lcd page") << QStringList{"lcd", "page", "nvidia"} << static_cast<int>(Verb::LcdPage) << QString();
+    QTest::newRow("lcd page next") << QStringList{"lcd", "page", "next"} << static_cast<int>(Verb::LcdPage)
+                                   << QString();
+    QTest::newRow("record") << QStringList{"record", "on"} << static_cast<int>(Verb::Record) << QString();
+    QTest::newRow("calibrate") << QStringList{"calibrate"} << static_cast<int>(Verb::Calibrate) << QString();
+    QTest::newRow("reload") << QStringList{"reload"} << static_cast<int>(Verb::Reload) << QString();
 }
 
 void TestCtlCommand::parseValid()
@@ -88,7 +90,7 @@ void TestCtlCommand::parseValid()
     QFETCH(QString, model);
     const auto command = Ctl::parse(arguments);
     QVERIFY2(command.has_value(), command ? "" : qPrintable(command.error()));
-    QCOMPARE(int(command->verb), verb);
+    QCOMPARE(static_cast<int>(command->verb), verb);
     QCOMPARE(command->model, model);
 }
 

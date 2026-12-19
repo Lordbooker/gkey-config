@@ -5,6 +5,7 @@
 
 #include "LcdPages.h"
 
+#include <QHash>
 #include <QJsonArray>
 #include <QRegularExpression>
 
@@ -32,9 +33,11 @@ std::expected<std::array<int, 3>, QString> parseColour(const QStringList &args)
         const QRegularExpressionMatch match = hex.match(args.first());
         if (!match.hasMatch())
             return fail(QStringLiteral("backlight: expected R G B, #RRGGBB or reset"));
-        const uint rgb = match.captured(1).toUInt(nullptr, 16);
-        return std::array<int, 3>{static_cast<int>((rgb >> 16) & 0xff), static_cast<int>((rgb >> 8) & 0xff),
-                                  static_cast<int>(rgb & 0xff)};
+        const QString digits = match.captured(1);
+        std::array<int, 3> rgb{};
+        for (size_t i = 0; i < rgb.size(); ++i)
+            rgb.at(i) = digits.mid(static_cast<qsizetype>(i) * 2, 2).toInt(nullptr, 16);
+        return rgb;
     }
     if (args.size() != 3)
         return fail(QStringLiteral("backlight: expected R G B, #RRGGBB or reset"));
@@ -99,7 +102,7 @@ std::expected<Command, QString> parseLcd(Command command, QStringList args)
 
 std::expected<Command, QString> parseCommand(Command command, const QString &verb, QStringList args)
 {
-    const auto noArguments = [&args, &verb]() -> std::expected<void, QString> {
+    const auto noArguments = [&args, &verb] -> std::expected<void, QString> {
         if (!args.isEmpty())
             return fail(QStringLiteral("%1: unexpected argument \"%2\"").arg(verb, args.first()));
         return {};
@@ -119,11 +122,12 @@ std::expected<Command, QString> parseCommand(Command command, const QString &ver
             return std::unexpected(ok.error());
         return command;
     }
-    if (verb == u"profiles" || verb == u"macros" || verb == u"calibrate" || verb == u"reload") {
-        command.verb = verb == u"profiles"    ? Verb::Profiles
-                       : verb == u"macros"    ? Verb::Macros
-                       : verb == u"calibrate" ? Verb::Calibrate
-                                              : Verb::Reload;
+    static const QHash<QString, Verb> plain{{QStringLiteral("profiles"), Verb::Profiles},
+                                            {QStringLiteral("macros"), Verb::Macros},
+                                            {QStringLiteral("calibrate"), Verb::Calibrate},
+                                            {QStringLiteral("reload"), Verb::Reload}};
+    if (const auto it = plain.constFind(verb); it != plain.constEnd()) {
+        command.verb = it.value();
         if (auto ok = noArguments(); !ok)
             return std::unexpected(ok.error());
         return command;
@@ -189,7 +193,7 @@ std::expected<Command, QString> parseCommand(Command command, const QString &ver
 QStringList stringList(const QJsonValue &value)
 {
     QStringList list;
-    for (const QJsonValue &item : value.toArray())
+    for (const auto &item : value.toArray())
         list.append(item.toString());
     return list;
 }
@@ -197,7 +201,7 @@ QStringList stringList(const QJsonValue &value)
 QStringList connectedModels(const QJsonObject &status)
 {
     QStringList models;
-    for (const QJsonValue &device : status.value(u"devices").toArray()) {
+    for (const auto &device : status.value(u"devices").toArray()) {
         const QString model = device.toObject().value(u"model").toString();
         if (!model.isEmpty() && !models.contains(model))
             models.append(model);
@@ -334,7 +338,7 @@ QString formatStatus(const QJsonObject &status)
     const QJsonArray devices = status.value(u"devices").toArray();
     if (devices.isEmpty())
         lines.append(QStringLiteral("No device connected."));
-    for (const QJsonValue &value : devices) {
+    for (const auto &value : devices) {
         const QJsonObject device = value.toObject();
         const QString id = device.value(u"model").toString();
         const QJsonObject model = models.value(id).toObject();
